@@ -27,10 +27,13 @@ A complete **role-based e-commerce web application** built using the **MERN stac
 
 ### 🏪 Seller Dashboard
 - Add new products
+- Upload product images
+- Set a minimum order quantity for each product
 - Update stock using **+ / − buttons**
 - Delete products
 - View orders placed for their products
 - Approve buyer orders
+- Create and print EXW or FOB invoices with shipment cost breakdowns
 - Automatic stock reduction after order approval
 
 ---
@@ -95,9 +98,32 @@ A complete **role-based e-commerce web application** built using the **MERN stac
 
 Seller registers
 
+Seller applications include company name, company address, and a GST number for admin review.
+
 Admin approves seller
 
 Seller adds products
+
+### Initial admin account
+
+Create the first admin account from the backend directory. The default admin name is `vinuyazhanadmin` and the default password is `12345678`. To change either value, set these optional variables in `backend/.env` before running the command:
+
+```env
+ADMIN_NAME=vinuyazhanadmin
+ADMIN_EMAIL=vinuyazhanadmin
+ADMIN_PASSWORD=12345678
+```
+
+Then run:
+
+```bash
+cd backend
+npm run create-admin
+```
+
+Run the backend during development with `cd backend && npm run dev`. Nodemon restarts it when backend files change.
+
+Use the **Admin Login** button on the home page with that name and password. From the dashboard, view all buyers and sellers, approve seller registrations, and see order quantities and totals. Sellers can only log in and list products after approval. The normal registration endpoint cannot create admin accounts.
 
 Buyer browses products
 

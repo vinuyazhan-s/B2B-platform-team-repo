@@ -37,4 +37,7 @@ router.get(
   adminController.getAdminStats
 );
 
+router.get("/users", auth, role("ADMIN"), adminController.getUsers);
+router.get("/orders", auth, role("ADMIN"), adminController.getOrders);
+
 module.exports = router;

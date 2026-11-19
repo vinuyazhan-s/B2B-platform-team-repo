@@ -24,6 +24,21 @@ const orderSchema = new mongoose.Schema(
       }
     ],
     totalAmount: Number,
+    invoice: {
+      incoterm: { type: String, enum: ["EXW", "FOB"] },
+      namedPlace: String,
+      charges: {
+        packaging: { type: Number, default: 0 },
+        originTransport: { type: Number, default: 0 },
+        exportClearance: { type: Number, default: 0 },
+        loading: { type: Number, default: 0 },
+        freight: { type: Number, default: 0 },
+        insurance: { type: Number, default: 0 }
+      },
+      invoiceTotal: Number,
+      invoiceNumber: String,
+      generatedAt: Date
+    },
     address: String,
     mobile: String,
     status: {

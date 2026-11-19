@@ -6,6 +6,8 @@ const productSchema = new mongoose.Schema(
     price: Number,
     stock: Number,
     category: String,
+    specifications: { type: String, default: "" },
+    minOrderQuantity: { type: Number, min: 1, default: 1 },
     image: String, // URL to product image
 
     seller: {

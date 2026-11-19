@@ -16,6 +16,11 @@ exports.addToCart = async (req, res) => {
       return res.status(404).json({ message: "Product not found" });
     }
 
+    const requestedQuantity = Number(quantity);
+    if (!Number.isInteger(requestedQuantity) || requestedQuantity < 1) {
+      return res.status(400).json({ message: "Quantity must be a positive whole number" });
+    }
+
     let cart = await Cart.findOne({ user: userId });
 
     if (!cart) {
@@ -30,9 +35,20 @@ exports.addToCart = async (req, res) => {
     );
 
     if (existingItem) {
-      existingItem.quantity += quantity;
+      const combinedQuantity = existingItem.quantity + requestedQuantity;
+      if (combinedQuantity < product.minOrderQuantity || combinedQuantity > product.stock) {
+        return res.status(400).json({
+          message: `Order quantity must be between ${product.minOrderQuantity} and ${product.stock}`
+        });
+      }
+      existingItem.quantity = combinedQuantity;
     } else {
-      cart.items.push({ product: productId, quantity });
+      if (requestedQuantity < product.minOrderQuantity || requestedQuantity > product.stock) {
+        return res.status(400).json({
+          message: `Order quantity must be between ${product.minOrderQuantity} and ${product.stock}`
+        });
+      }
+      cart.items.push({ product: productId, quantity: requestedQuantity });
     }
 
     await cart.save();
@@ -51,7 +67,7 @@ exports.updateQuantity = async (req, res) => {
     const { productId, quantity } = req.body; // ✅ THIS LINE
     const userId = req.user.userId;
 
-    if (!productId || !quantity) {
+    if (!productId || !Number.isInteger(Number(quantity)) || Number(quantity) < 1) {
       return res.status(400).json({ message: "Invalid data" });
     }
 
@@ -69,7 +85,15 @@ exports.updateQuantity = async (req, res) => {
       return res.status(404).json({ message: "Item not found in cart" });
     }
 
-    item.quantity = quantity;
+    const product = await Product.findById(productId);
+    if (!product) return res.status(404).json({ message: "Product not found" });
+    if (Number(quantity) < product.minOrderQuantity || Number(quantity) > product.stock) {
+      return res.status(400).json({
+        message: `Order quantity must be between ${product.minOrderQuantity} and ${product.stock}`
+      });
+    }
+
+    item.quantity = Number(quantity);
 
     await cart.save();
 

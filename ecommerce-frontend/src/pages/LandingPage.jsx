@@ -80,6 +80,13 @@ const LandingPage = () => {
             </button>
 
             <button
+              className="btn"
+              onClick={() => navigate("/admin-login")}
+            >
+              Admin Login
+            </button>
+
+            <button
               className="btn btn-primary"
               style={{ background: "#10b981" }}
               onClick={() => navigate("/register")}

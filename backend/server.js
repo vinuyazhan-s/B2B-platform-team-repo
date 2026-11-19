@@ -19,6 +19,17 @@ app.use("/api/cart", require("./routes/cart.routes"));
 // 🔥 THIS WAS MISSING / WRONG
 app.use("/api/order", require("./routes/order.routes"));
 app.use("/api/admin", require("./routes/admin.routes"));
+app.use("/api/messages", require("./routes/message.routes"));
+
+/* JSON errors for upload middleware and other request failures */
+app.use((err, req, res, next) => {
+  if (res.headersSent) return next(err);
+  const tooLarge = err.code === "LIMIT_FILE_SIZE";
+  console.error("REQUEST ERROR:", err.message);
+  res.status(tooLarge ? 413 : 400).json({
+    message: tooLarge ? "Product images must be 5 MB or smaller" : err.message || "Request failed"
+  });
+});
 
 /* DB */
 mongoose

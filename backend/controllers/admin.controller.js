@@ -1,4 +1,5 @@
 const User = require("../models/User");
+const Order = require("../models/Order");
 
 /* ADMIN STATS */
 exports.getAdminStats = async (req, res) => {
@@ -56,5 +57,29 @@ exports.getApprovedSellers = async (req, res) => {
     res.json(sellers);
   } catch (err) {
     res.status(500).json({ message: "Failed to fetch approved sellers" });
+  }
+};
+
+exports.getUsers = async (req, res) => {
+  try {
+    const [buyers, sellers] = await Promise.all([
+      User.find({ role: "BUYER" }).select("name email createdAt"),
+      User.find({ role: "SELLER" }).select("name email companyName companyAddress gstNumber approved createdAt")
+    ]);
+    res.json({ buyers, sellers });
+  } catch (err) {
+    res.status(500).json({ message: "Failed to fetch users" });
+  }
+};
+
+exports.getOrders = async (req, res) => {
+  try {
+    const orders = await Order.find()
+      .sort({ createdAt: -1 })
+      .populate("buyer", "name email")
+      .populate("seller", "name email");
+    res.json(orders);
+  } catch (err) {
+    res.status(500).json({ message: "Failed to fetch orders" });
   }
 };

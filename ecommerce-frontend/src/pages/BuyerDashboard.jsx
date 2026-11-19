@@ -67,7 +67,7 @@ const BuyerDashboard = () => {
             className="btn"
             onClick={() => navigate("/buyer/orders")}
           >
-            📦 Order Status
+            📦 My Orders, Invoices & Messages
           </button>
         </div>
 

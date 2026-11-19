@@ -1,4 +1,10 @@
 {
+  "scripts": {
+    "create-admin": "node scripts/create-admin.js",
+    "seed-sample-seller": "node scripts/seed-sample-seller.js",
+    "start": "node server.js",
+    "dev": "nodemon server.js"
+  },
   "dependencies": {
     "bcryptjs": "^3.0.3",
     "cloudinary": "^1.41.3",

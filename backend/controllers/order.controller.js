@@ -23,6 +23,16 @@ exports.placeOrder = async (req, res) => {
       return res.status(400).json({ message: "Cart is empty" });
     }
 
+    for (const item of cart.items) {
+      const product = item.product;
+      if (!product) return res.status(400).json({ message: "A product in your cart is no longer available" });
+      if (item.quantity < product.minOrderQuantity || item.quantity > product.stock) {
+        return res.status(400).json({
+          message: `${product.name} must be ordered in quantities between ${product.minOrderQuantity} and ${product.stock}`
+        });
+      }
+    }
+
     const sellerId = cart.items[0].product.seller;
 
     const order = await Order.create({
@@ -63,12 +73,57 @@ exports.getSellerOrders = async (req, res) => {
     const orders = await Order.find({
       seller: req.user.userId
     })
-      .populate("buyer", "email")
+      .sort({ createdAt: -1 })
+      .populate("buyer", "name email")
+      .populate("seller", "name email companyName companyAddress gstNumber")
       .populate("items.product", "name price");
 
     res.json(orders);
   } catch (err) {
     res.status(500).json({ message: "Failed to fetch seller orders" });
+  }
+};
+
+exports.saveSellerInvoice = async (req, res) => {
+  try {
+    const { incoterm, namedPlace, charges = {} } = req.body || {};
+    if (!["EXW", "FOB"].includes(incoterm)) {
+      return res.status(400).json({ message: "Choose EXW or FOB Incoterms 2020" });
+    }
+    if (!String(namedPlace || "").trim()) {
+      return res.status(400).json({ message: "Enter the named place or port for the selected Incoterm" });
+    }
+
+    const chargeNames = ["packaging", "originTransport", "exportClearance", "loading", "freight", "insurance"];
+    const invoiceCharges = {};
+    for (const key of chargeNames) {
+      const amount = Number(charges[key] || 0);
+      if (!Number.isFinite(amount) || amount < 0) {
+        return res.status(400).json({ message: "Invoice charges must be zero or a positive amount" });
+      }
+      invoiceCharges[key] = amount;
+    }
+
+    const order = await Order.findOne({ _id: req.params.id, seller: req.user.userId });
+    if (!order) return res.status(404).json({ message: "Order not found" });
+
+    const goodsTotal = Number(order.totalAmount || order.items.reduce((sum, item) => sum + item.price * item.quantity, 0));
+    const sellerCharges = incoterm === "FOB"
+      ? invoiceCharges.packaging + invoiceCharges.originTransport + invoiceCharges.exportClearance + invoiceCharges.loading
+      : invoiceCharges.packaging;
+
+    order.invoice = {
+      incoterm,
+      namedPlace: String(namedPlace).trim(),
+      charges: invoiceCharges,
+      invoiceTotal: goodsTotal + sellerCharges,
+      invoiceNumber: `INV-${order._id.toString().toUpperCase()}`,
+      generatedAt: new Date()
+    };
+    await order.save();
+    res.json({ message: "Invoice saved", invoice: order.invoice });
+  } catch (err) {
+    res.status(500).json({ message: "Failed to save invoice" });
   }
 };
 
@@ -115,7 +170,9 @@ exports.getBuyerOrders = async (req, res) => {
       buyer: req.user.userId
     })
       .sort({ createdAt: -1 })
-      .populate("items.product", "name price");
+      .populate("buyer", "name email")
+      .populate("seller", "name email companyName companyAddress gstNumber")
+      .populate("items.product", "name price image specifications minOrderQuantity");
 
     res.json(orders);
   } catch (err) {

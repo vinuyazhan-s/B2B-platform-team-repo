@@ -13,11 +13,11 @@ const Navbar = () => {
     <nav className="navbar">
       <span
         className="nav-title"
-        onClick={() => {
-          if (role === "BUYER") navigate("/buyer");
-          else if (role === "SELLER") navigate("/seller");
-          else if (role === "ADMIN") navigate("/admin");
-          else navigate("/");
+        onClick={() => navigate("/")}
+        role="link"
+        tabIndex={0}
+        onKeyDown={event => {
+          if (event.key === "Enter" || event.key === " ") navigate("/");
         }}
       >
         🛍️ E-Commerce

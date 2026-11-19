@@ -9,12 +9,27 @@ const Register = () => {
     name: "",
     email: "",
     password: "",
-    role: "BUYER"
+    role: "BUYER",
+    companyName: "",
+    companyAddress: "",
+    gstNumber: ""
   });
+  const [error, setError] = useState("");
+  const [message, setMessage] = useState("");
 
   const handleRegister = async () => {
-    await api.post("/auth/register", form);
-    navigate("/");
+    setError("");
+    setMessage("");
+    try {
+      await api.post("/auth/register", form);
+      if (form.role === "SELLER") {
+        setMessage("Seller application submitted. An admin will review your company information and GST number before approving your account.");
+      } else {
+        navigate("/");
+      }
+    } catch (err) {
+      setError(err.response?.data?.message || "Registration failed");
+    }
   };
 
   return (
@@ -22,14 +37,33 @@ const Register = () => {
       <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="card" style={{ width: "380px" }}>
         <h2 className="dashboard-title" style={{ textAlign: "center" }}>Register</h2>
 
-        <input className="input" placeholder="Name" onChange={e => setForm({ ...form, name: e.target.value })} />
-        <input className="input" placeholder="Email" onChange={e => setForm({ ...form, email: e.target.value })} />
-        <input type="password" className="input" placeholder="Password" onChange={e => setForm({ ...form, password: e.target.value })} />
+        {error && <p role="alert" style={{ color: "red" }}>{error}</p>}
+        {message && <p role="status" style={{ color: "#047857" }}>{message}</p>}
+        <input className="input" placeholder="Name" value={form.name} onChange={e => setForm({ ...form, name: e.target.value })} required />
+        <input className="input" type="email" placeholder="Email" value={form.email} onChange={e => setForm({ ...form, email: e.target.value })} required />
+        <input type="password" className="input" placeholder="Password" value={form.password} onChange={e => setForm({ ...form, password: e.target.value })} required />
 
-        <select className="input" onChange={e => setForm({ ...form, role: e.target.value })}>
+        <select className="input" value={form.role} onChange={e => setForm({ ...form, role: e.target.value })}>
           <option value="BUYER">Buyer</option>
           <option value="SELLER">Seller</option>
         </select>
+
+        {form.role === "SELLER" && (
+          <>
+            <input className="input" placeholder="Company name" value={form.companyName} onChange={e => setForm({ ...form, companyName: e.target.value })} required />
+            <textarea className="input" placeholder="Company address" value={form.companyAddress} onChange={e => setForm({ ...form, companyAddress: e.target.value })} required />
+            <input
+              className="input"
+              placeholder="GST number (15 characters)"
+              value={form.gstNumber}
+              onChange={e => setForm({ ...form, gstNumber: e.target.value.toUpperCase() })}
+              pattern="[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z][1-9A-Z]Z[0-9A-Z]"
+              title="Enter a valid 15-character GST number"
+              maxLength={15}
+              required
+            />
+          </>
+        )}
 
         <button className="btn btn-primary" style={{ width: "100%" }} onClick={handleRegister}>
           Register

@@ -27,7 +27,9 @@ const CartPage = () => {
   /* UPDATE QUANTITY */
   const updateQuantity = async (productId, currentQty, change) => {
   const newQty = currentQty + change;
-  if (newQty < 1) return;
+  const cartProduct = cart.items.find(item => item.product?._id === productId)?.product;
+  const minimum = Math.max(1, Number(cartProduct?.minOrderQuantity) || 1);
+  if (newQty < minimum || newQty > (cartProduct?.stock ?? newQty)) return;
 
   try {
     await api.put("/cart/update", {
@@ -114,10 +116,12 @@ const CartPage = () => {
                     <div className="cart-item-details">
                       <h3 className="cart-item-name">{i.product.name}</h3>
                       <p className="cart-item-price">₹ {i.product.price} per item</p>
+                      <p>Minimum order: {i.product.minOrderQuantity || 1}</p>
                       
                       <div className="cart-quantity-controls">
                         <button
                           className="cart-quantity-btn"
+                          disabled={i.quantity <= (i.product.minOrderQuantity || 1)}
                           onClick={() =>
                             updateQuantity(
                               i.product._id,

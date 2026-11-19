@@ -12,6 +12,25 @@ const userSchema = new mongoose.Schema({
     unique: true
   },
 
+  companyName: {
+    type: String,
+    trim: true,
+    default: ""
+  },
+
+  companyAddress: {
+    type: String,
+    trim: true,
+    default: ""
+  },
+
+  gstNumber: {
+    type: String,
+    trim: true,
+    uppercase: true,
+    default: ""
+  },
+
   password: {
     type: String,
     required: true

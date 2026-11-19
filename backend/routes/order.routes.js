@@ -8,7 +8,8 @@ const {
   placeOrder,
   approveOrder,
   getBuyerOrders,
-  getSellerOrders
+  getSellerOrders,
+  saveSellerInvoice
 } = require("../controllers/order.controller");
 
 /* BUYER */
@@ -17,6 +18,7 @@ router.get("/my", auth, role("BUYER"), getBuyerOrders);
 
 /* SELLER */
 router.get("/seller", auth, role("SELLER"), getSellerOrders);
+router.put("/:id/invoice", auth, role("SELLER"), saveSellerInvoice);
 router.put("/approve/:id", auth, role("SELLER"), approveOrder);
 
 module.exports = router;

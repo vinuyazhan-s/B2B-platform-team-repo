@@ -6,15 +6,21 @@ const fs = require("fs");
 exports.addProduct = async (req, res) => {
   try {
     const body = req.body || {};
-    const { name, price, stock, category } = body;
+    const { name, price, stock, category, specifications } = body;
+    const minOrderQuantity = Number(body.minOrderQuantity || 1);
 
     if (!req.user || !req.user.userId) {
       return res.status(401).json({ message: "Unauthorized" });
     }
 
-    // Basic validation
-    if (!name || !price || !stock || !category) {
-      return res.status(400).json({ message: "Missing required fields" });
+    const missingFields = [];
+    if (!String(name || "").trim()) missingFields.push("product name");
+    if (!String(category || "").trim()) missingFields.push("category");
+    if (price === undefined || price === "" || !Number.isFinite(Number(price)) || Number(price) < 0) missingFields.push("valid price");
+    if (stock === undefined || stock === "" || !Number.isInteger(Number(stock)) || Number(stock) < 0) missingFields.push("whole-number stock");
+    if (!Number.isInteger(minOrderQuantity) || minOrderQuantity < 1) missingFields.push("minimum order quantity of at least 1");
+    if (missingFields.length) {
+      return res.status(400).json({ message: `Check these product fields: ${missingFields.join(", ")}` });
     }
 
     let imageUrl = null;
@@ -35,7 +41,7 @@ exports.addProduct = async (req, res) => {
         }
       } else {
         // fallback: serve directly from uploads folder
-        imageUrl = `/uploads/${req.file.filename}`;
+        imageUrl = `${req.protocol}://${req.get("host")}/uploads/${req.file.filename}`;
       }
     }
 
@@ -44,6 +50,8 @@ exports.addProduct = async (req, res) => {
       price: Number(price),
       stock: Number(stock),
       category,
+      specifications: specifications || "",
+      minOrderQuantity,
       image: imageUrl,
       seller: req.user.userId
     });
@@ -77,6 +85,12 @@ exports.getMyProducts = async (req, res) => {
 exports.updateProduct = async (req, res) => {
   try {
     const updateData = { ...req.body };
+    if (updateData.minOrderQuantity !== undefined) {
+      updateData.minOrderQuantity = Number(updateData.minOrderQuantity);
+      if (!Number.isInteger(updateData.minOrderQuantity) || updateData.minOrderQuantity < 1) {
+        return res.status(400).json({ message: "Minimum order quantity must be a positive whole number" });
+      }
+    }
 
     if (req.file) {
       const hasCloudinaryConfig = process.env.CLOUDINARY_API_KEY && process.env.CLOUDINARY_CLOUD_NAME && process.env.CLOUDINARY_API_SECRET;
