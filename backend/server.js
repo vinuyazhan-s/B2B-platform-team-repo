@@ -1,7 +1,8 @@
 const express = require("express");
 const mongoose = require("mongoose");
 const cors = require("cors");
-require("dotenv").config();
+const path = require("path");
+require("dotenv").config({ path: path.join(__dirname, ".env") });
 
 const app = express();
 
@@ -20,6 +21,7 @@ app.use("/api/cart", require("./routes/cart.routes"));
 app.use("/api/order", require("./routes/order.routes"));
 app.use("/api/admin", require("./routes/admin.routes"));
 app.use("/api/messages", require("./routes/message.routes"));
+app.use("/api/currency", require("./routes/currency.routes"));
 
 /* JSON errors for upload middleware and other request failures */
 app.use((err, req, res, next) => {

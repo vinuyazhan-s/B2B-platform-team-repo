@@ -8,6 +8,8 @@ import ChatBot from "../components/ChatBot";
 const BuyerDashboard = () => {
   const [products, setProducts] = useState([]);
   const [filteredProducts, setFilteredProducts] = useState([]);
+  const [invoiceOrders, setInvoiceOrders] = useState([]);
+  const [invoicesLoading, setInvoicesLoading] = useState(true);
 
   // ✅ FILTER STATES
   const [category, setCategory] = useState("ALL");
@@ -17,7 +19,19 @@ const BuyerDashboard = () => {
 
   useEffect(() => {
     fetchProducts();
+    fetchInvoices();
   }, []);
+
+  const fetchInvoices = async () => {
+    try {
+      const res = await api.get("/order/my");
+      setInvoiceOrders(res.data.filter(order => order.invoice));
+    } catch {
+      setInvoiceOrders([]);
+    } finally {
+      setInvoicesLoading(false);
+    }
+  };
 
   // FETCH ALL PRODUCTS
   const fetchProducts = async () => {
@@ -105,6 +119,35 @@ const BuyerDashboard = () => {
             🔄 Reset
           </button>
         </div>
+
+        <section className="buyer-invoice-panel">
+          <div className="buyer-invoice-heading">
+            <div>
+              <h3>🧾 Invoices from sellers</h3>
+              <p>Seller invoices for your orders appear here.</p>
+            </div>
+            <button className="btn" onClick={() => navigate("/buyer/orders")}>Orders & invoice details</button>
+          </div>
+          {invoicesLoading ? <p>Loading invoices…</p> : invoiceOrders.length === 0 ? (
+            <p className="buyer-invoice-empty">No seller invoices yet. Invoices will appear here when a seller sends one for your order.</p>
+          ) : (
+            <div className="buyer-invoice-list">
+              {invoiceOrders.map(order => (
+                <article className="buyer-invoice-item" key={order._id}>
+                  <div>
+                    <strong>{order.invoice.invoiceNumber}</strong>
+                    <span>{order.seller?.companyName || order.seller?.name || "Seller"} · Order #{String(order._id).slice(-6).toUpperCase()}</span>
+                    <span>{order.invoice.incoterm} · {order.invoice.namedPlace}</span>
+                  </div>
+                  <div className="buyer-invoice-item-action">
+                    <strong>₹{Number(order.invoice.invoiceTotal || 0).toFixed(2)}</strong>
+                    <button className="seller-update-stock-btn" onClick={() => navigate("/buyer/orders", { state: { openInvoiceId: order._id } })}>View invoice</button>
+                  </div>
+                </article>
+              ))}
+            </div>
+          )}
+        </section>
 
         {/* PRODUCT GRID */}
         {filteredProducts.length === 0 ? (

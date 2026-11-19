@@ -4,6 +4,67 @@ import Navbar from "../components/Navbar";
 import { toast } from "react-toastify";
 import OrderMessages from "../components/OrderMessages";
 
+const currencies = ["INR", "USD", "EUR", "GBP", "JPY", "AUD", "CAD", "CNY", "AED", "SGD"];
+
+function InvoiceCurrencyConverter({ onApply }) {
+  const [amount, setAmount] = useState("1");
+  const [from, setFrom] = useState("USD");
+  const [to, setTo] = useState("INR");
+  const [charge, setCharge] = useState("packaging");
+  const [conversion, setConversion] = useState(null);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+
+  const convert = async event => {
+    event.preventDefault();
+    setLoading(true);
+    setError("");
+    setConversion(null);
+    try {
+      const response = await api.get("/currency/convert", { params: { amount, from, to } });
+      setConversion(response.data);
+    } catch (err) {
+      setError(err.response?.data?.message || "Conversion failed. Please try again.");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <div className="invoice-currency-converter">
+      <h4>💱 Currency calculator</h4>
+      <p>Convert a charge to INR, then add the result to the selected invoice field.</p>
+      <form onSubmit={convert}>
+        <label className="currency-field">Amount
+          <input className="seller-form-input" type="number" min="0.000001" step="any" value={amount} onChange={event => setAmount(event.target.value)} required />
+        </label>
+        <div className="currency-select-row">
+          <label className="currency-field">From
+            <select className="seller-form-input" value={from} onChange={event => setFrom(event.target.value)}>{currencies.map(code => <option key={code}>{code}</option>)}</select>
+          </label>
+          <label className="currency-field">To
+            <select className="seller-form-input" value={to} onChange={event => setTo(event.target.value)}>{currencies.map(code => <option key={code}>{code}</option>)}</select>
+          </label>
+        </div>
+        <label className="currency-field">Add converted amount to
+          <select className="seller-form-input" value={charge} onChange={event => setCharge(event.target.value)}>
+            <option value="packaging">Packaging</option><option value="originTransport">Transport to port</option>
+            <option value="exportClearance">Export clearance</option><option value="loading">Loading on vessel</option>
+            <option value="freight">Main freight estimate</option><option value="insurance">Insurance estimate</option>
+          </select>
+        </label>
+        <button className="btn" type="submit" disabled={loading}>{loading ? "Converting…" : "Convert"}</button>
+      </form>
+      {error && <p className="currency-error" role="alert">{error}</p>}
+      {conversion && <div className="currency-result" aria-live="polite">
+        <strong>{conversion.amount} {conversion.from} = {conversion.result.toLocaleString(undefined, { maximumFractionDigits: 2 })} {conversion.to}</strong>
+        <span>Rate: 1 {conversion.from} = {conversion.rate.toLocaleString(undefined, { maximumFractionDigits: 6 })} {conversion.to}{conversion.date ? ` · ${conversion.date}` : ""}</span>
+        <button className="seller-update-stock-btn" type="button" onClick={() => onApply(charge, conversion.result.toFixed(2))}>Use this amount</button>
+      </div>}
+    </div>
+  );
+}
+
 const emptyCharges = {
   packaging: "0",
   originTransport: "0",
@@ -148,6 +209,7 @@ const SellerOrders = () => {
                 <section className="seller-products-form invoice-controls">
                   <h3>{invoice ? "Update" : "Create"} Commercial Invoice</h3>
                   <p>Enter the named place or port and the seller charges for this shipment. Amounts are entered in INR.</p>
+                  <InvoiceCurrencyConverter onApply={(field, value) => updateCharge(order._id, field, value)} />
                   <div className="seller-form-row">
                     <label className="invoice-field">Incoterms® 2020 rule
                       <select className="seller-form-input" value={form.incoterm} onChange={event => updateInvoice(order._id, "incoterm", event.target.value)}>

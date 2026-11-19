@@ -42,6 +42,9 @@ const Login = () => {
         <p style={{ textAlign: "center", marginTop: "12px" }}>
           Don’t have an account? <Link to="/register" className="link">Register</Link>
         </p>
+        <p style={{ textAlign: "center", marginTop: "12px", marginBottom: 0 }}>
+          <Link to="/" className="link">← Back to Home</Link>
+        </p>
       </motion.div>
     </div>
   );

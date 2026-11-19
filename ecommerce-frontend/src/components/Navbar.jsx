@@ -30,6 +30,7 @@ const Navbar = () => {
       : role === "ADMIN"
         ? profile?.name || "Admin"
         : "";
+  const dashboardPath = { SELLER: "/seller", BUYER: "/buyer", ADMIN: "/admin" }[role];
 
   return (
     <nav className="navbar">
@@ -49,22 +50,25 @@ const Navbar = () => {
 
         {/* ✅ CART ONLY FOR BUYER */}
         {role === "BUYER" && (
-          <button
-            className="nav-cart-btn"
-            onClick={() => navigate("/cart")}
-          >
-            🛒 Cart
-          </button>
+          <>
+            <button className="nav-cart-btn" onClick={() => navigate("/cart")}>🛒 Cart</button>
+            <button className="nav-cart-btn" onClick={() => navigate("/buyer/orders")}>🧾 Invoices</button>
+          </>
         )}
 
         {/* ROLE BADGE */}
         {role && (
-          <span className="nav-role-badge">
+          <button
+            className="nav-role-badge"
+            type="button"
+            onClick={() => dashboardPath && navigate(dashboardPath)}
+            title={`Go to ${role.toLowerCase()} dashboard`}
+          >
             {role === "ADMIN" && "👑 "}
             {role === "SELLER" && "🏪 "}
             {role === "BUYER" && "🛒 "}
             {role} · {accountLabel}
-          </span>
+          </button>
         )}
 
         {/* LOGOUT */}

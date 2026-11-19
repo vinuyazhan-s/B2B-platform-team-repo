@@ -177,6 +177,15 @@ body {
   letter-spacing: 0.5px;
   border: 1px solid rgba(255, 255, 255, 0.3);
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+  font-family: inherit;
+  transition: background .2s ease, transform .2s ease;
+}
+
+.nav-role-badge:hover,
+.nav-role-badge:focus-visible {
+  background: rgba(255, 255, 255, 0.32);
+  transform: translateY(-1px);
 }
 
 .nav-logout-btn {
@@ -278,6 +287,17 @@ body {
   transform: translateY(-2px);
   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
 }
+
+.buyer-invoice-panel { margin: 0 0 28px; padding: 22px; background: #fff; border: 1px solid #e5e7eb; border-radius: 14px; box-shadow: 0 4px 18px rgba(15, 23, 42, .06); }
+.buyer-invoice-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 16px; }
+.buyer-invoice-heading h3 { margin: 0 0 5px; color: #1f2937; }
+.buyer-invoice-heading p, .buyer-invoice-empty { margin: 0; color: #6b7280; }
+.buyer-invoice-list { display: grid; gap: 10px; }
+.buyer-invoice-item { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 14px; border: 1px solid #e5e7eb; border-radius: 10px; }
+.buyer-invoice-item > div:first-child, .buyer-invoice-item-action { display: grid; gap: 5px; }
+.buyer-invoice-item span { color: #6b7280; font-size: 14px; }
+.buyer-invoice-item-action { justify-items: end; }
+@media (max-width: 600px) { .buyer-invoice-heading, .buyer-invoice-item { align-items: stretch; flex-direction: column; } .buyer-invoice-item-action { justify-items: start; } }
 
 .buyer-filter-bar {
   background: white;
@@ -648,6 +668,22 @@ body {
 .seller-dashboard-card .btn:hover {
   transform: translateY(-2px);
   box-shadow: 0 6px 20px rgba(16, 185, 129, 0.4);
+}
+
+.invoice-currency-converter { margin: 20px 0; padding: 20px; border: 1px solid #d1fae5; border-radius: 12px; background: #f8fffb; }
+.invoice-currency-converter h4 { margin: 0 0 8px; color: #065f46; }
+.invoice-currency-converter > p { margin: 0 0 14px; }
+.invoice-currency-converter form { display: grid; gap: 14px; max-width: 540px; }
+.currency-field { display: grid; gap: 7px; color: #374151; font-size: 14px; font-weight: 600; }
+.currency-field .seller-form-input { width: 100%; box-sizing: border-box; }
+.currency-select-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.invoice-currency-converter .btn:disabled { opacity: .65; cursor: wait; }
+.currency-result { display: grid; gap: 6px; margin-top: 18px; padding: 14px; border-radius: 10px; background: #ecfdf5; color: #065f46; overflow-wrap: anywhere; }
+.currency-result span { font-size: 13px; }
+.currency-error { color: #b91c1c !important; margin-top: 14px !important; margin-bottom: 0 !important; }
+
+@media (max-width: 480px) {
+  .currency-select-row { grid-template-columns: 1fr; }
 }
 
 /* Seller Products Page */

@@ -2,22 +2,25 @@ import { useCallback, useEffect, useState } from "react";
 import api from "../api/axios";
 import Navbar from "../components/Navbar";
 import OrderMessages from "../components/OrderMessages";
+import { useLocation } from "react-router-dom";
 
 const BuyerOrders = () => {
   const [orders, setOrders] = useState([]);
   const [error, setError] = useState("");
   const [openInvoiceId, setOpenInvoiceId] = useState(null);
   const [printInvoiceId, setPrintInvoiceId] = useState(null);
+  const location = useLocation();
 
   const fetchOrders = useCallback(async () => {
     try {
       const response = await api.get("/order/my");
       setOrders(response.data);
+      if (location.state?.openInvoiceId) setOpenInvoiceId(location.state.openInvoiceId);
       setError("");
     } catch (err) {
       setError(err.response?.data?.message || "Failed to load your orders");
     }
-  }, []);
+  }, [location.state]);
 
   useEffect(() => {
     fetchOrders();
