@@ -95,3 +95,14 @@ exports.changeAdminPassword = async (req, res) => {
     res.status(500).json({ message: "Could not change password" });
   }
 };
+
+exports.getCurrentUser = async (req, res) => {
+  try {
+    const user = await User.findById(req.user.userId)
+      .select("name email role companyName");
+    if (!user) return res.status(404).json({ message: "User not found" });
+    res.json(user);
+  } catch (error) {
+    res.status(500).json({ message: "Could not load account profile" });
+  }
+};

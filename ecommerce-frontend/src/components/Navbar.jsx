@@ -1,13 +1,35 @@
-import { useContext } from "react";
+import { useContext, useEffect, useState } from "react";
 import { AuthContext } from "../context/AuthContext";
 import { useNavigate } from "react-router-dom";
+import api from "../api/axios";
 
 const Navbar = () => {
-  const { logout } = useContext(AuthContext);
+  const { logout, userRole } = useContext(AuthContext);
   const navigate = useNavigate();
+  const [profile, setProfile] = useState(null);
 
   // always read role from localStorage
-  const role = localStorage.getItem("role");
+  const role = userRole || localStorage.getItem("role");
+
+  useEffect(() => {
+    if (!role) {
+      setProfile(null);
+      return;
+    }
+    let active = true;
+    api.get("/auth/me")
+      .then(response => { if (active) setProfile(response.data); })
+      .catch(() => { if (active) setProfile(null); });
+    return () => { active = false; };
+  }, [role]);
+
+  const accountLabel = role === "SELLER"
+    ? profile?.companyName || profile?.name || "Seller"
+    : role === "BUYER"
+      ? profile?.name || "Buyer"
+      : role === "ADMIN"
+        ? profile?.name || "Admin"
+        : "";
 
   return (
     <nav className="navbar">
@@ -41,7 +63,7 @@ const Navbar = () => {
             {role === "ADMIN" && "👑 "}
             {role === "SELLER" && "🏪 "}
             {role === "BUYER" && "🛒 "}
-            {role}
+            {role} · {accountLabel}
           </span>
         )}
 
