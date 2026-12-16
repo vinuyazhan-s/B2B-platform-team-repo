@@ -3,6 +3,8 @@ import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
 import api from "../api/axios";
 import ProductCard from "../components/ProductCard";
+import VerifiedSuppliers from "../components/VerifiedSuppliers";
+import FxTicker from "../components/FxTicker";
 import Navbar from "../components/Navbar";
 
 /* ✅ SAMPLE FLOW IMAGES */
@@ -17,6 +19,10 @@ const demoFlow = [
 const LandingPage = () => {
   const navigate = useNavigate();
   const [products, setProducts] = useState([]);
+  const [selectedSellerId, setSelectedSellerId] = useState(null);
+  const visibleProducts = products.filter(product =>
+    !selectedSellerId || String(product.seller?._id || product.seller) === String(selectedSellerId)
+  );
 
   // Animation variants for staggered entrance
   const containerVariants = {
@@ -45,6 +51,7 @@ const LandingPage = () => {
     <div className="landing-wrapper">
       {/* NAVBAR */}
       <Navbar />
+      <FxTicker />
 
       {/* CENTER CONTENT */}
       <div className="center-page">
@@ -105,19 +112,24 @@ const LandingPage = () => {
       </div>
 
       {/* FEATURED PRODUCTS */}
+      <VerifiedSuppliers
+        selectedSellerId={selectedSellerId}
+        onSelectSeller={setSelectedSellerId}
+      />
+
       <div className="container featured-container" style={{ marginTop: 8 }}>
         <div className="buyer-header">
-          <h2>🎯 Featured Products</h2>
+          <h2>{selectedSellerId ? "🏢 Supplier Products" : "🎯 Featured Products"}</h2>
           <button className="btn" onClick={() => navigate("/products")}>View All</button>
         </div>
 
-        {products.length === 0 ? (
+        {visibleProducts.length === 0 ? (
           <div className="buyer-empty-state">
             <p>😔 No products found yet. Try again later or explore sellers.</p>
           </div>
         ) : (
           <motion.div className="grid" variants={containerVariants} initial="hidden" animate="show">
-            {products.slice(0, 8).map(product => (
+            {visibleProducts.slice(0, 8).map(product => (
               <motion.div key={product._id} variants={itemVariant} whileHover={{ scale: 1.02 }}>
                 <ProductCard product={product} />
               </motion.div>

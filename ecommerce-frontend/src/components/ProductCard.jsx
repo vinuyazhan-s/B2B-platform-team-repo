@@ -4,12 +4,19 @@ import api from "../api/axios";
 import { toast } from "react-toastify";
 
 const ProductCard = ({ product }) => {
-  const minimumQuantity = Math.max(1, Number(product.minOrderQuantity) || 1);
+  const minimumQuantity = Math.max(
+    1,
+    Number(product.minimumOrderQuantity ?? product.minOrderQuantity) || 1,
+  );
+  const unitPrice = Number(product.price) || 0;
+  const bulkPrice = Math.round(unitPrice * 0.85);
   const [quantity, setQuantity] = useState(minimumQuantity);
   const navigate = useNavigate();
 
   const role = localStorage.getItem("role"); // BUYER / SELLER / ADMIN
   const isOutOfStock = product.stock < minimumQuantity;
+  const applicableTierPrice = quantity >= minimumQuantity ? bulkPrice : unitPrice;
+  const estimatedTotal = quantity * applicableTierPrice;
 
   const addToCart = async () => {
     if (isOutOfStock) return;
@@ -48,7 +55,14 @@ const ProductCard = ({ product }) => {
       />
 
       <h3>{product.name}</h3>
-      <p className="buyer-product-price">₹ {product.price}</p>
+      <p className="buyer-product-price">₹ {unitPrice}</p>
+      <div className="buyer-pricing-badges" aria-label="Bulk pricing">
+        <span className="buyer-moq-badge">MOQ: {minimumQuantity} units</span>
+        <div className="buyer-bulk-tier-pill">
+          <span>1–{minimumQuantity - 1}: ₹{unitPrice}</span>
+          <span>{minimumQuantity}+: ₹{bulkPrice}</span>
+        </div>
+      </div>
       {product.category && <p>Category: {product.category}</p>}
       {product.specifications && <p>{product.specifications}</p>}
 
@@ -71,25 +85,30 @@ const ProductCard = ({ product }) => {
 
       {/* QUANTITY (ONLY IF IN STOCK) */}
       {!isOutOfStock && (
-        <div className="buyer-quantity-control">
-          <label>Quantity:</label>
-          <input
-            type="number"
-            min={minimumQuantity}
-            max={product.stock}
-            value={quantity}
-            onChange={(e) =>
-              setQuantity(
-                Math.min(
-                  product.stock,
-                  Math.max(minimumQuantity, Number(e.target.value)),
-                ),
-              )
-            }
-          />
+        <div className="buyer-order-estimate">
+          <div className="buyer-quantity-control">
+            <label htmlFor={`quantity-${product._id}`}>Quantity:</label>
+            <input
+              id={`quantity-${product._id}`}
+              type="number"
+              min={minimumQuantity}
+              max={product.stock}
+              value={quantity}
+              onChange={(e) =>
+                setQuantity(
+                  Math.min(
+                    product.stock,
+                    Math.max(minimumQuantity, Number(e.target.value)),
+                  ),
+                )
+              }
+            />
+          </div>
+          <p className="buyer-estimated-total" aria-live="polite">
+            Estimated total <strong>₹{estimatedTotal}</strong>
+          </p>
         </div>
       )}
-      <p>Minimum order: {minimumQuantity}</p>
 
       {/* ADD TO CART */}
       <button

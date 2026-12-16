@@ -494,6 +494,206 @@ body {
   margin: 0 0 12px 0;
 }
 
+.fx-ticker {
+  border-bottom: 1px solid #e5e7eb;
+  background: #f9fafb;
+}
+
+.fx-ticker-inner {
+  display: flex;
+  max-width: 1200px;
+  min-height: 42px;
+  align-items: center;
+  gap: 22px;
+  margin: 0 auto;
+  padding: 7px 20px;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+.fx-ticker-label {
+  color: #374151;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.fx-ticker-label span {
+  margin-left: 5px;
+  color: #9ca3af;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.fx-ticker-rate {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #4b5563;
+  font-size: 12px;
+}
+
+.fx-ticker-rate strong {
+  color: #111827;
+}
+
+.fx-ticker-rate.up,
+.fx-ticker-rate.up strong { color: #059669; }
+.fx-ticker-rate.down,
+.fx-ticker-rate.down strong { color: #dc2626; }
+
+.fx-ticker-arrow {
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.fx-ticker-arrow.up { color: #059669; }
+.fx-ticker-arrow.down { color: #dc2626; }
+.fx-ticker-arrow.steady { color: #9ca3af; }
+
+@media (max-width: 480px) {
+  .fx-ticker-inner {
+    gap: 16px;
+    padding-right: 14px;
+    padding-left: 14px;
+  }
+}
+
+.verified-suppliers {
+  margin-top: 28px;
+  margin-bottom: 28px;
+}
+
+.verified-suppliers-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+
+.verified-suppliers-eyebrow {
+  margin: 0 0 4px;
+  color: #667eea;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.verified-suppliers-heading h2 {
+  margin: 0;
+  color: #1f2937;
+  font-size: 22px;
+}
+
+.verified-suppliers-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+.verified-supplier-card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 16px;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  background: #fff;
+  color: #1f2937;
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.verified-supplier-card:hover,
+.verified-supplier-card.selected {
+  transform: translateY(-2px);
+  border-color: #667eea;
+  box-shadow: 0 6px 18px rgba(102, 126, 234, 0.12);
+}
+
+.verified-supplier-name {
+  display: flex;
+  width: 100%;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.gst-verified-badge {
+  padding: 3px 7px;
+  border-radius: 999px;
+  background: #d1fae5;
+  color: #047857;
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.verified-supplier-count {
+  color: #6b7280;
+  font-size: 13px;
+}
+
+.verified-suppliers-clear {
+  padding: 6px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: #eef2ff;
+  color: #4f46e5;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+@media (max-width: 480px) {
+  .verified-suppliers-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+.buyer-pricing-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 14px;
+}
+
+.buyer-moq-badge,
+.buyer-bulk-tier-pill {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.buyer-moq-badge {
+  padding: 5px 10px;
+  color: #1d4ed8;
+  background: #dbeafe;
+  font-weight: 700;
+}
+
+.buyer-bulk-tier-pill {
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  padding: 5px 10px;
+  color: #047857;
+  background: #d1fae5;
+  font-weight: 600;
+}
+
 .buyer-product-seller {
   font-size: 13px;
   color: #6b7280;
@@ -527,7 +727,28 @@ body {
   display: flex;
   align-items: center;
   gap: 12px;
-  margin-bottom: 16px;
+  margin-bottom: 6px;
+}
+
+.buyer-order-estimate {
+  margin-bottom: 14px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #f9fafb;
+}
+
+.buyer-estimated-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 0;
+  color: #6b7280;
+  font-size: 13px;
+}
+
+.buyer-estimated-total strong {
+  color: #111827;
+  font-size: 16px;
 }
 
 .buyer-quantity-control label {

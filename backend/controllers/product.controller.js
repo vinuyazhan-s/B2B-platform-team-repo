@@ -1,4 +1,5 @@
 const Product = require("../models/Product");
+const User = require("../models/User");
 const cloudinary = require("../config/cloudinary");
 const fs = require("fs");
 
@@ -147,5 +148,32 @@ exports.getAllProducts = async (req, res) => {
     res.json(products);
   } catch (err) {
     res.status(500).json({ message: "Failed to fetch products" });
+  }
+};
+
+/* PUBLIC APPROVED SUPPLIERS WITH IN-STOCK PRODUCT COUNTS */
+exports.getVerifiedSellers = async (req, res) => {
+  try {
+    const sellers = await User.find({ role: "SELLER", approved: true })
+      .select("name companyName gstNumber")
+      .sort({ companyName: 1, name: 1 })
+      .lean();
+
+    const sellerIds = sellers.map((seller) => seller._id);
+    const productCounts = await Product.aggregate([
+      { $match: { seller: { $in: sellerIds }, stock: { $gt: 0 } } },
+      { $group: { _id: "$seller", count: { $sum: 1 } } },
+    ]);
+    const countsBySeller = new Map(
+      productCounts.map(({ _id, count }) => [String(_id), count]),
+    );
+
+    res.json(sellers.map((seller) => ({
+      ...seller,
+      activeProductCount: countsBySeller.get(String(seller._id)) || 0,
+    })));
+  } catch (err) {
+    console.error("GET VERIFIED SELLERS ERROR:", err);
+    res.status(500).json({ message: "Failed to fetch verified suppliers" });
   }
 };

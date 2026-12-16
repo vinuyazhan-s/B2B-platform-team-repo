@@ -10,11 +10,13 @@ const {
   getMyProducts,
   updateProduct,
   deleteProduct,
-  getAllProducts
+  getAllProducts,
+  getVerifiedSellers
 } = require("../controllers/product.controller");
 
 /* BUYER */
 router.get("/", getAllProducts);
+router.get("/verified-sellers", getVerifiedSellers);
 
 /* SELLER */
 router.post("/", auth, role("SELLER"), upload.single("image"), addProduct);
