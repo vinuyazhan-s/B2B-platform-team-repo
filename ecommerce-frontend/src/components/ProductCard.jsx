@@ -24,7 +24,7 @@ const ProductCard = ({ product }) => {
     try {
       await api.post("/cart", {
         productId: product._id,
-        quantity
+        quantity,
       });
 
       toast.success(`${quantity} ${product.name} added to cart 🛒`);
@@ -37,10 +37,13 @@ const ProductCard = ({ product }) => {
     <div className="buyer-product-card">
       {/* PRODUCT IMAGE */}
       <img
-        src={product.image || ""}
+        src={product.image || "/images/shop.svg"}
         alt={product.name}
+        onError={(event) => {
+          event.currentTarget.src = "/images/shop.svg";
+        }}
         style={{
-          opacity: isOutOfStock ? 0.6 : 1
+          opacity: isOutOfStock ? 0.6 : 1,
         }}
       />
 
@@ -53,9 +56,7 @@ const ProductCard = ({ product }) => {
       {role === "BUYER" && product.seller && (
         <p className="buyer-product-seller">
           Sold by:{" "}
-          <strong>
-            {product.seller.name || product.seller.email}
-          </strong>
+          <strong>{product.seller.name || product.seller.email}</strong>
         </p>
       )}
 
@@ -65,9 +66,7 @@ const ProductCard = ({ product }) => {
           isOutOfStock ? "out-of-stock" : "in-stock"
         }`}
       >
-        {isOutOfStock
-          ? "❌ Out of Stock"
-          : `✅ In Stock: ${product.stock}`}
+        {isOutOfStock ? "❌ Out of Stock" : `✅ In Stock: ${product.stock}`}
       </p>
 
       {/* QUANTITY (ONLY IF IN STOCK) */}
@@ -79,12 +78,12 @@ const ProductCard = ({ product }) => {
             min={minimumQuantity}
             max={product.stock}
             value={quantity}
-            onChange={e =>
+            onChange={(e) =>
               setQuantity(
                 Math.min(
                   product.stock,
-                  Math.max(minimumQuantity, Number(e.target.value))
-                )
+                  Math.max(minimumQuantity, Number(e.target.value)),
+                ),
               )
             }
           />
@@ -101,8 +100,8 @@ const ProductCard = ({ product }) => {
         {isOutOfStock
           ? "❌ Unavailable"
           : role !== "BUYER"
-          ? "🔒 Login to Buy"
-          : "🛒 Add to Cart"}
+            ? "Buy"
+            : "🛒 Add to Cart"}
       </button>
     </div>
   );

@@ -7,6 +7,7 @@ A complete **role-based e-commerce web application** built using the **MERN stac
 ## 🚀 Features
 
 ### 👤 Authentication & Roles
+
 - JWT-based authentication
 - Role-based access control
 - Supported roles:
@@ -17,6 +18,7 @@ A complete **role-based e-commerce web application** built using the **MERN stac
 ---
 
 ### 🧑‍💼 Admin Dashboard
+
 - View total buyers
 - View total sellers
 - View active sellers
@@ -26,6 +28,7 @@ A complete **role-based e-commerce web application** built using the **MERN stac
 ---
 
 ### 🏪 Seller Dashboard
+
 - Add new products
 - Upload product images
 - Set a minimum order quantity for each product
@@ -39,6 +42,7 @@ A complete **role-based e-commerce web application** built using the **MERN stac
 ---
 
 ### 🛍 Buyer Dashboard
+
 - View all products
 - Filter products by:
   - Category
@@ -54,6 +58,7 @@ A complete **role-based e-commerce web application** built using the **MERN stac
 ---
 
 ### 🛒 Cart & Orders
+
 - Persistent cart per user
 - Quantity updates synced with backend
 - Cart item removal
@@ -64,6 +69,7 @@ A complete **role-based e-commerce web application** built using the **MERN stac
 ---
 
 ### 🤖 AI Chatbot
+
 - Floating chatbot interface
 - Product search
 - Filter products by price
@@ -76,6 +82,7 @@ A complete **role-based e-commerce web application** built using the **MERN stac
 ## 🧰 Tech Stack
 
 ### Frontend
+
 - React (Vite)
 - React Router DOM
 - Axios
@@ -85,12 +92,125 @@ A complete **role-based e-commerce web application** built using the **MERN stac
 - Custom CSS (No Tailwind / Bootstrap)
 
 ### Backend
+
 - Node.js
 - Express.js
 - MongoDB
 - Mongoose
 - JWT Authentication
 - Multer (optional for image uploads)
+
+---
+
+## ▶️ How to run locally
+
+### 1. Prerequisites
+
+- Node.js and npm
+- A MongoDB Atlas cluster or a local MongoDB instance
+- Network access to your MongoDB database
+
+### 2. Configure the backend
+
+Create `backend/.env` if it does not already exist and set:
+
+```env
+MONGO_URI=your-mongodb-connection-string
+PORT=5000
+JWT_SECRET=your-long-random-secret
+
+# Optional image storage
+CLOUDINARY_CLOUD_NAME=your-cloud-name
+CLOUDINARY_API_KEY=your-api-key
+CLOUDINARY_API_SECRET=your-api-secret
+
+# Optional first-admin values
+ADMIN_NAME=vinuyazhanadmin
+ADMIN_EMAIL=vinuyazhanadmin
+ADMIN_PASSWORD=12345678
+```
+
+For MongoDB Atlas, add the computer's public IP address to the Atlas Network Access allowlist. Cloudinary is optional; when it is not configured, uploaded images are stored under `backend/uploads`.
+
+### 3. Install dependencies
+
+From the project root:
+
+```bash
+npm --prefix backend install
+npm --prefix ecommerce-frontend install
+```
+
+### 4. Start the backend
+
+In terminal 1:
+
+```bash
+cd backend
+npm start
+```
+
+For automatic restart during backend development:
+
+```bash
+cd backend
+npm run dev
+```
+
+The API is available at `http://localhost:5000`.
+
+### 5. Start the frontend
+
+In terminal 2:
+
+```bash
+cd ecommerce-frontend
+npm run dev
+```
+
+Open the local address printed by Vite, normally `http://localhost:5173`.
+
+### 6. Load demo accounts and products
+
+Run this command from the `backend` directory to create 9 sample products from 4 different sellers, plus demo buyer and admin accounts:
+
+```bash
+cd backend
+npm run seed-demo
+```
+
+All demo login credentials are listed in [`DEMO_CREDENTIALS.md`](./DEMO_CREDENTIALS.md).
+
+### 7. Create the initial admin (optional)
+
+The current backend `.env` may already contain an admin configuration. To create or reset the configured admin account:
+
+```bash
+cd backend
+npm run create-admin
+```
+
+The default credentials are:
+
+- Name/email: `vinuyazhanadmin`
+- Password: `12345678`
+
+Change the optional `ADMIN_*` values in `backend/.env` before creating the account.
+
+### 8. Production frontend build
+
+```bash
+cd ecommerce-frontend
+npm run build
+npm run preview
+```
+
+### Troubleshooting
+
+- **Backend cannot connect to MongoDB:** verify `MONGO_URI`, database credentials, and MongoDB Atlas IP allowlisting.
+- **Frontend cannot reach the API:** confirm the backend is running on port `5000`.
+- **Missing Nodemon executable:** run `chmod +x backend/node_modules/.bin/nodemon` and retry `npm run dev`.
+- **Port already in use:** stop the existing process or change `PORT` in `backend/.env` and update `src/api/axios.js` accordingly.
 
 ---
 

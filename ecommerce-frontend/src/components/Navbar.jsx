@@ -56,6 +56,11 @@ const Navbar = () => {
           </>
         )}
 
+        {/* ALL PRODUCTS FOR EVERYONE, ESPECIALLY BUYERS */}
+        {role === "BUYER" && (
+          <button className="nav-cart-btn" onClick={() => navigate("/products")}>🛍️ All Products</button>
+        )}
+
         {/* ROLE BADGE */}
         {role && (
           <button

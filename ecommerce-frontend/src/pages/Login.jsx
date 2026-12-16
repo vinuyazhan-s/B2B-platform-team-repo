@@ -1,18 +1,19 @@
-import { motion } from "framer-motion";
 import api from "../api/axios";
-import { useContext, useState } from "react";
 import { AuthContext } from "../context/AuthContext";
+import { useContext, useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 
 const Login = () => {
   const { login } = useContext(AuthContext);
   const navigate = useNavigate();
 
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
+  const [email, setEmail] = useState("buyer@demo.local");
+  const [password, setPassword] = useState("Buyer@1234");
+  const [loginType, setLoginType] = useState("BUYER");
   const [error, setError] = useState("");
 
-  const handleLogin = async () => {
+  const handleLogin = async (event) => {
+    event?.preventDefault();
     try {
       const res = await api.post("/auth/login", { email, password });
       login(res.data.token, res.data.role);
@@ -25,27 +26,104 @@ const Login = () => {
     }
   };
 
+  const fillDemoAccount = (role) => {
+    setError("");
+    setLoginType(role);
+    if (role === "BUYER") {
+      setEmail("buyer@demo.local");
+      setPassword("Buyer@1234");
+    } else {
+      setEmail("electronics@demo.local");
+      setPassword("Seller@1234");
+    }
+  };
+
   return (
     <div className="center-page">
-      <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="card" style={{ width: "360px" }}>
-        <h2 className="dashboard-title" style={{ textAlign: "center" }}>Login</h2>
+      <div className="card" style={{ width: "360px" }}>
+        <form onSubmit={handleLogin}>
+          <h2 className="dashboard-title" style={{ textAlign: "center" }}>
+            Login
+          </h2>
 
-        {error && <p style={{ color: "red", textAlign: "center" }}>{error}</p>}
+          {error && (
+            <p style={{ color: "red", textAlign: "center" }}>{error}</p>
+          )}
 
-        <input className="input" placeholder="Email" onChange={e => setEmail(e.target.value)} />
-        <input type="password" className="input" placeholder="Password" onChange={e => setPassword(e.target.value)} />
+          <div style={{ display: "flex", gap: "8px", marginBottom: "12px" }}>
+            <button
+              type="button"
+              onClick={() => fillDemoAccount("BUYER")}
+              className="btn"
+              style={{
+                flex: 1,
+                background: loginType === "BUYER" ? "#2563eb" : "#e5e7eb",
+                color: loginType === "BUYER" ? "white" : "#111827",
+              }}
+            >
+              Demo Buyer
+            </button>
+            <button
+              type="button"
+              onClick={() => fillDemoAccount("SELLER")}
+              className="btn"
+              style={{
+                flex: 1,
+                background: loginType === "SELLER" ? "#2563eb" : "#e5e7eb",
+                color: loginType === "SELLER" ? "white" : "#111827",
+              }}
+            >
+              Demo Seller
+            </button>
+          </div>
 
-        <button className="btn btn-primary" style={{ width: "100%" }} onClick={handleLogin}>
-          Login
-        </button>
+          <input
+            className="input"
+            placeholder="Email"
+            autoComplete="username"
+            value={email}
+            onChange={(e) => {
+              setEmail(e.target.value);
+              setLoginType("CUSTOM");
+            }}
+            required
+          />
+          <input
+            type="password"
+            className="input"
+            placeholder="Password"
+            autoComplete="current-password"
+            value={password}
+            onChange={(e) => {
+              setPassword(e.target.value);
+              setLoginType("CUSTOM");
+            }}
+            required
+          />
 
-        <p style={{ textAlign: "center", marginTop: "12px" }}>
-          Don’t have an account? <Link to="/register" className="link">Register</Link>
-        </p>
-        <p style={{ textAlign: "center", marginTop: "12px", marginBottom: 0 }}>
-          <Link to="/" className="link">← Back to Home</Link>
-        </p>
-      </motion.div>
+          <button
+            className="btn btn-primary"
+            style={{ width: "100%" }}
+            type="submit"
+          >
+            Login
+          </button>
+
+          <p style={{ textAlign: "center", marginTop: "12px" }}>
+            Don’t have an account?{" "}
+            <Link to="/register" className="link">
+              Register
+            </Link>
+          </p>
+          <p
+            style={{ textAlign: "center", marginTop: "12px", marginBottom: 0 }}
+          >
+            <Link to="/" className="link">
+              ← Back to Home
+            </Link>
+          </p>
+        </form>
+      </div>
     </div>
   );
 };
