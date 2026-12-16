@@ -43,7 +43,7 @@ const Navbar = () => {
           if (event.key === "Enter" || event.key === " ") navigate("/");
         }}
       >
-        🛍️ E-Commerce
+        <span className="nav-mark" aria-hidden="true">T</span> TradeBridge B2B
       </span>
 
       <div className="nav-right">

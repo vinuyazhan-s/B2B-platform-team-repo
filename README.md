@@ -143,6 +143,9 @@ npm --prefix ecommerce-frontend install
 
 ### 4. Start the backend
 
+to start mongo db in linux (sudo systemctl start mongod
+)
+
 In terminal 1:
 
 ```bash
@@ -172,7 +175,7 @@ Open the local address printed by Vite, normally `http://localhost:5173`.
 
 ### 6. Load demo accounts and products
 
-Run this command from the `backend` directory to create 9 sample products from 4 different sellers, plus demo buyer and admin accounts:
+Run this command from the `backend` directory to create 29 sample products from 4 different sellers, plus five buyer accounts and one admin account:
 
 ```bash
 cd backend

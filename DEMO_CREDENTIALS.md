@@ -2,14 +2,18 @@
 
 Use these accounts locally to test the full application.
 
-| Role   | Name / Login       | Email                    | Password      |
-| ------ | ------------------ | ------------------------ | ------------- |
-| Admin  | Demo Admin         | `admin@demo.local`       | `Admin@1234`  |
-| Buyer  | Demo Buyer         | `buyer@demo.local`       | `Buyer@1234`  |
-| Seller | Arun Electronics   | `electronics@demo.local` | `Seller@1234` |
-| Seller | Nova Fashion       | `fashion@demo.local`     | `Seller@1234` |
-| Seller | GreenHome Supplies | `home@demo.local`        | `Seller@1234` |
-| Seller | ProOffice Mart     | `office@demo.local`      | `Seller@1234` |
+| Role   | Name / Login       | Email                     | Password      |
+| ------ | ------------------ | ------------------------- | ------------- |
+| Admin  | Demo Admin         | `admin@demo.local`        | `Admin@1234`  |
+| Buyer  | Demo Buyer         | `buyer@demo.local`        | `Buyer@1234`  |
+| Buyer  | Sample Buyer One   | `samplebuyer1@demo.local` | `Buyer@1234`  |
+| Buyer  | Sample Buyer Two   | `samplebuyer2@demo.local` | `Buyer@1234`  |
+| Buyer  | Sample Buyer Three | `samplebuyer3@demo.local` | `Buyer@1234`  |
+| Buyer  | Sample Buyer Four  | `samplebuyer4@demo.local` | `Buyer@1234`  |
+| Seller | Arun Electronics   | `electronics@demo.local`  | `Seller@1234` |
+| Seller | Nova Fashion       | `fashion@demo.local`      | `Seller@1234` |
+| Seller | GreenHome Supplies | `home@demo.local`         | `Seller@1234` |
+| Seller | ProOffice Mart     | `office@demo.local`       | `Seller@1234` |
 
 ## Test flow
 

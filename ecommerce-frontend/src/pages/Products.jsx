@@ -10,7 +10,7 @@ const Products = () => {
   const [filteredProducts, setFilteredProducts] = useState([]);
 
   // ✅ FILTER STATES
-  const [category, setCategory] = useState("ALL");
+  const [category, setCategory] = useState(() => new URLSearchParams(window.location.search).get("category") || "ALL");
   const [maxPrice, setMaxPrice] = useState("");
 
   const navigate = useNavigate();
@@ -40,6 +40,11 @@ const Products = () => {
 
     if (maxPrice) {
       filtered = filtered.filter(p => p.price <= Number(maxPrice));
+    }
+
+    const search = new URLSearchParams(window.location.search).get("search")?.trim().toLowerCase();
+    if (search) {
+      filtered = filtered.filter(p => `${p.name} ${p.category} ${p.specifications || ""}`.toLowerCase().includes(search));
     }
 
     setFilteredProducts(filtered);

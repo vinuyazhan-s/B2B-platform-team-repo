@@ -105,6 +105,12 @@ The frontend contains dashboard, product management, cart, checkout, order, logi
 
 The README calls the chatbot AI-powered. The current frontend `ChatBot.jsx` instead loads products and handles fixed text patterns locally (show products, price filtering, search, and add-to-cart). It does not call an AI model. The separate backend chatbot route/controller is present but is not mounted by the server.
 
+### Home page and navigation presentation
+
+The landing page presents the marketplace under the **TradeBridge B2B** brand. Its responsive hero uses a two-column layout within a 1,200 px maximum content width: the main column contains introductory copy and a product search field, while the second column contains a request-for-quotation (RFQ) callout. The search submits its text as a `search` query parameter to `/products`; the products page filters the loaded product list against product name, category, and specifications. The RFQ call to action opens the RFQ flow for signed-in users and sends signed-out users to login.
+
+Three static figures appear below the search field: **500+ products listed**, **120+ trusted suppliers**, and **24/7 trade support**. These are display copy in the frontend and are not calculated from live marketplace data. Trade category pills navigate to `/products?category=...`; the products page initializes its category filter from that query parameter. The landing page ends with a compact footer, and the shared navbar uses the TradeBridge B2B name.
+
 ## 4. Setup, Configuration, and Running Instructions
 
 The following local workflow is documented by [README.md](README.md). It requires Node.js/npm and a reachable local MongoDB or MongoDB Atlas database.
