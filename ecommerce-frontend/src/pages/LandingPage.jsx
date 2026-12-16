@@ -1,10 +1,12 @@
 import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
+import { toast } from "react-toastify";
 import api from "../api/axios";
 import ProductCard from "../components/ProductCard";
 import VerifiedSuppliers from "../components/VerifiedSuppliers";
 import FxTicker from "../components/FxTicker";
+import RfqModal from "../components/RfqModal";
 import Navbar from "../components/Navbar";
 
 /* ✅ SAMPLE FLOW IMAGES */
@@ -20,6 +22,7 @@ const LandingPage = () => {
   const navigate = useNavigate();
   const [products, setProducts] = useState([]);
   const [selectedSellerId, setSelectedSellerId] = useState(null);
+  const [isRfqOpen, setIsRfqOpen] = useState(false);
   const visibleProducts = products.filter(product =>
     !selectedSellerId || String(product.seller?._id || product.seller) === String(selectedSellerId)
   );
@@ -52,6 +55,7 @@ const LandingPage = () => {
       {/* NAVBAR */}
       <Navbar />
       <FxTicker />
+      {isRfqOpen && <RfqModal onClose={() => setIsRfqOpen(false)} />}
 
       {/* CENTER CONTENT */}
       <div className="center-page">
@@ -70,6 +74,27 @@ const LandingPage = () => {
           <p style={{ margin: "12px 0 28px", color: "#6b7280" }}>
             Buy. Sell. Manage products with ease.
           </p>
+
+          <div className="quick-rfq-banner">
+            <div>
+              <strong>Need bulk pricing?</strong>
+              <span>Get a custom EXW/FOB quote</span>
+            </div>
+            <button
+              type="button"
+              className="quick-rfq-cta"
+              onClick={() => {
+                if (!localStorage.getItem("token")) {
+                  toast.info("Please log in to request a quote");
+                  navigate("/login");
+                  return;
+                }
+                setIsRfqOpen(true);
+              }}
+            >
+              Request a quote
+            </button>
+          </div>
 
           <div
             style={{

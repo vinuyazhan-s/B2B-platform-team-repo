@@ -494,6 +494,182 @@ body {
   margin: 0 0 12px 0;
 }
 
+.quick-rfq-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: -10px 0 22px;
+  padding: 12px 14px;
+  border: 1px solid #dbeafe;
+  border-radius: 12px;
+  background: linear-gradient(115deg, #eff6ff, #f5f3ff);
+  text-align: left;
+}
+
+.quick-rfq-banner > div {
+  display: grid;
+  gap: 3px;
+}
+
+.quick-rfq-banner strong {
+  color: #1f2937;
+  font-size: 13px;
+}
+
+.quick-rfq-banner span {
+  color: #6b7280;
+  font-size: 11px;
+}
+
+.quick-rfq-cta,
+.rfq-submit-btn {
+  flex-shrink: 0;
+  padding: 9px 12px;
+  border: 0;
+  border-radius: 8px;
+  background: #4f46e5;
+  color: #fff;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.quick-rfq-cta:hover,
+.rfq-submit-btn:hover:not(:disabled) { background: #4338ca; }
+
+.rfq-modal-backdrop {
+  position: fixed;
+  z-index: 2000;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  overflow-y: auto;
+  background: rgba(17, 24, 39, 0.55);
+}
+
+.rfq-modal {
+  position: relative;
+  width: min(100%, 520px);
+  max-height: calc(100vh - 40px);
+  overflow-y: auto;
+  padding: 28px;
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 24px 70px rgba(17, 24, 39, 0.24);
+  text-align: left;
+}
+
+.rfq-modal-close {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 50%;
+  background: #f3f4f6;
+  color: #4b5563;
+  cursor: pointer;
+  font-size: 22px;
+}
+
+.rfq-modal-eyebrow {
+  margin: 0 0 5px;
+  color: #4f46e5;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.rfq-modal h2 {
+  margin: 0;
+  color: #111827;
+  font-size: 23px;
+}
+
+.rfq-modal-intro {
+  margin: 8px 0 20px;
+  color: #6b7280;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.rfq-form,
+.rfq-form label {
+  display: grid;
+  gap: 7px;
+}
+
+.rfq-form { gap: 15px; }
+
+.rfq-form label {
+  color: #374151;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.rfq-form input,
+.rfq-form select,
+.rfq-form textarea {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  padding: 10px 11px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  background: #fff;
+  color: #111827;
+  font: inherit;
+  font-weight: 400;
+}
+
+.rfq-form input:focus,
+.rfq-form select:focus,
+.rfq-form textarea:focus {
+  outline: 2px solid rgba(79, 70, 229, 0.18);
+  border-color: #6366f1;
+}
+
+.rfq-form textarea { resize: vertical; }
+.rfq-optional { color: #9ca3af; font-weight: 400; }
+
+.rfq-form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.rfq-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 3px;
+}
+
+.rfq-cancel-btn {
+  padding: 9px 13px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  background: #fff;
+  color: #4b5563;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.rfq-submit-btn:disabled { cursor: wait; opacity: 0.65; }
+
+@media (max-width: 520px) {
+  .quick-rfq-banner { align-items: stretch; flex-direction: column; }
+  .quick-rfq-cta { width: 100%; }
+  .rfq-modal { padding: 24px 18px; }
+  .rfq-form-row { grid-template-columns: 1fr; }
+}
+
 .fx-ticker {
   border-bottom: 1px solid #e5e7eb;
   background: #f9fafb;
