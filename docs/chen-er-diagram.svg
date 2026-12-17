@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2200" height="1700" viewBox="0 0 2200 1700" role="img" aria-labelledby="title desc">
+  <title id="title">TradeBridge B2B platform Chen Entity Relationship Diagram</title>
+  <desc id="desc">Chen-style ER diagram of User, Product, Cart, embedded CartItem, Order, embedded OrderItem, Message, and RFQ models, including attributes, keys, and relationship cardinalities.</desc>
+  <defs>
+    <style>
+      .bg{fill:#f7f9fc}.title{font:700 34px Arial,sans-serif;fill:#102a43}.subtitle{font:16px Arial,sans-serif;fill:#486581}
+      .entity{fill:#e8f1ff;stroke:#1769aa;stroke-width:3}.entityText{font:700 22px Arial,sans-serif;fill:#123b5d;text-anchor:middle}
+      .relationship{fill:#fff4d6;stroke:#bd7b00;stroke-width:2.5}.relText{font:700 16px Arial,sans-serif;fill:#704800;text-anchor:middle}
+      .attribute{fill:#fff;stroke:#66788a;stroke-width:2}.attrText{font:15px Arial,sans-serif;fill:#243b53;text-anchor:middle}.attrHead{font:700 15px Arial,sans-serif;fill:#243b53;text-anchor:middle}
+      .edge{fill:none;stroke:#526777;stroke-width:2.2}.attrEdge{fill:none;stroke:#8796a5;stroke-width:1.6}.card{font:700 15px Arial,sans-serif;fill:#334e68}.note{font:15px Arial,sans-serif;fill:#334e68}.key{font:14px Arial,sans-serif;fill:#243b53}
+    </style>
+  </defs>
+  <rect class="bg" width="2200" height="1700"/>
+  <text class="title" x="70" y="58">TradeBridge B2B Platform — Chen ER Diagram</text>
+  <text class="subtitle" x="70" y="88">Chen notation: entity rectangles · relationship diamonds · attribute ovals</text>
+
+  <!-- Relationship connectors, behind symbols -->
+  <path class="edge" d="M950 145 L790 145 L700 315"/><path class="edge" d="M650 365 L490 365 L400 530"/>
+  <path class="edge" d="M1060 176 L940 315"/><path class="edge" d="M860 365 L770 465 L735 530"/>
+  <path class="edge" d="M735 606 L790 660 L900 660"/><path class="edge" d="M950 700 L1080 700 L1125 606"/>
+  <path class="edge" d="M400 568 L470 650 L470 675"/><path class="edge" d="M520 700 L770 700 L1010 568"/>
+  <path class="edge" d="M1090 176 L1230 380 L1280 420"/><path class="edge" d="M1380 450 L1510 570 L1580 800"/>
+  <path class="edge" d="M1170 140 L1480 180 L1570 210"/><path class="edge" d="M1620 210 L1740 250 L1800 338"/>
+  <path class="edge" d="M1150 176 L1450 330 L1660 570"/><path class="edge" d="M1720 640 L1720 700 L1690 800"/>
+  <path class="edge" d="M1915 376 L1900 600"/><path class="edge" d="M1840 650 L1800 720 L1760 800"/>
+  <path class="edge" d="M1700 876 L1600 960 L1500 990"/><path class="edge" d="M1400 1025 L1310 1045"/>
+  <path class="edge" d="M950 176 L920 220 L20 220 L20 980 L700 890"/><path class="edge" d="M710 910 L620 1010 L540 1100"/>
+
+  <!-- Attribute connectors -->
+  <path class="attrEdge" d="M930 145 L950 145"/><path class="attrEdge" d="M1170 145 L1200 145"/>
+  <path class="attrEdge" d="M285 606 L285 710"/><path class="attrEdge" d="M735 606 L735 700"/>
+  <path class="attrEdge" d="M1130 606 L1130 700"/><path class="attrEdge" d="M1915 376 L1915 420"/>
+  <path class="attrEdge" d="M1670 876 L1740 925"/><path class="attrEdge" d="M1660 850 L1840 1125"/>
+  <path class="attrEdge" d="M1175 1116 L1175 1190"/><path class="attrEdge" d="M475 1176 L475 1280"/>
+
+  <!-- Entities -->
+  <rect class="entity" x="950" y="108" width="220" height="76" rx="4"/><text class="entityText" x="1060" y="155">USER</text>
+  <rect class="entity" x="170" y="530" width="230" height="76" rx="4"/><text class="entityText" x="285" y="577">PRODUCT</text>
+  <rect class="entity" x="640" y="530" width="190" height="76" rx="4"/><text class="entityText" x="735" y="577">CART</text>
+  <rect class="entity" x="1010" y="530" width="240" height="76" rx="4"/><text class="entityText" x="1130" y="577">CART_ITEM*</text>
+  <rect class="entity" x="1540" y="800" width="220" height="76" rx="4"/><text class="entityText" x="1650" y="847">ORDER</text>
+  <rect class="entity" x="1050" y="1040" width="250" height="76" rx="4"/><text class="entityText" x="1175" y="1087">ORDER_ITEM*</text>
+  <rect class="entity" x="1800" y="300" width="230" height="76" rx="4"/><text class="entityText" x="1915" y="347">MESSAGE</text>
+  <rect class="entity" x="380" y="1100" width="190" height="76" rx="4"/><text class="entityText" x="475" y="1147">RFQ</text>
+
+  <!-- Relationships -->
+  <polygon class="relationship" points="650,315 710,355 650,395 590,355"/><text class="relText" x="650" y="361">SELLS</text><text class="card" x="850" y="165">1</text><text class="card" x="440" y="520">N</text>
+  <polygon class="relationship" points="940,275 1000,315 940,355 880,315"/><text class="relText" x="940" y="321">OWNS</text><text class="card" x="1045" y="205">1</text><text class="card" x="750" y="515">1</text>
+  <polygon class="relationship" points="950,635 1010,675 950,715 890,675"/><text class="relText" x="950" y="681">CONTAINS</text><text class="card" x="740" y="642">1</text><text class="card" x="1100" y="642">N</text>
+  <polygon class="relationship" points="470,655 530,695 470,735 410,695"/><text class="relText" x="470" y="701">REFERS TO</text><text class="card" x="400" y="630">N</text><text class="card" x="555" y="690">1</text>
+  <polygon class="relationship" points="1330,385 1390,425 1330,465 1270,425"/><text class="relText" x="1330" y="431">PLACES</text><text class="card" x="1160" y="190">1</text><text class="card" x="1510" y="570">N</text>
+  <polygon class="relationship" points="1720,560 1780,600 1720,640 1660,600"/><text class="relText" x="1720" y="606">FULFILLS</text><text class="card" x="1200" y="230">1</text><text class="card" x="1715" y="770">N</text>
+  <polygon class="relationship" points="1600,165 1660,205 1600,245 1540,205"/><text class="relText" x="1600" y="211">SENDS</text><text class="card" x="1190" y="170">1</text><text class="card" x="1770" y="285">N</text>
+  <polygon class="relationship" points="1900,600 1960,640 1900,680 1840,640"/><text class="relText" x="1900" y="646">HAS</text><text class="card" x="1780" y="790">1</text><text class="card" x="1940" y="395">N</text>
+  <polygon class="relationship" points="1450,950 1510,990 1450,1030 1390,990"/><text class="relText" x="1450" y="996">CONTAINS</text><text class="card" x="1665" y="900">1</text><text class="card" x="1320" y="1030">N</text>
+  <polygon class="relationship" points="760,850 820,890 760,930 700,890"/><text class="relText" x="760" y="896">REQUESTS</text><text class="card" x="995" y="180">1</text><text class="card" x="595" y="1080">N</text>
+
+  <!-- Attribute ovals (grouped for legibility; each field is listed) -->
+  <ellipse class="attribute" cx="760" cy="145" rx="170" ry="72"/>
+  <text class="attrHead" x="760" y="123">IDENTITY</text><text class="attrText" x="760" y="146">_id (PK) · name · email (unique)</text><text class="attrText" x="760" y="168">password</text>
+  <ellipse class="attribute" cx="1390" cy="145" rx="190" ry="84"/>
+  <text class="attrHead" x="1390" y="115">PROFILE &amp; AUDIT</text><text class="attrText" x="1390" y="138">role · approved · companyName</text><text class="attrText" x="1390" y="160">companyAddress · gstNumber</text><text class="attrText" x="1390" y="182">createdAt · updatedAt</text>
+
+  <ellipse class="attribute" cx="285" cy="805" rx="245" ry="92"/>
+  <text class="attrHead" x="285" y="765">PRODUCT ATTRIBUTES</text><text class="attrText" x="285" y="789">_id (PK) · name · price · stock · category</text><text class="attrText" x="285" y="812">specifications · minOrderQuantity · image</text><text class="attrText" x="285" y="835">seller (FK → User._id) · timestamps</text>
+  <ellipse class="attribute" cx="735" cy="755" rx="185" ry="62"/>
+  <text class="attrHead" x="735" y="735">CART ATTRIBUTES</text><text class="attrText" x="735" y="758">_id (PK) · user (FK, unique)</text><text class="attrText" x="735" y="780">createdAt · updatedAt</text>
+  <ellipse class="attribute" cx="1130" cy="760" rx="210" ry="68"/>
+  <text class="attrHead" x="1130" y="735">EMBEDDED ITEM ATTRIBUTES</text><text class="attrText" x="1130" y="758">_id (subdocument) · product (FK → Product._id)</text><text class="attrText" x="1130" y="781">quantity (minimum 1)</text>
+
+  <ellipse class="attribute" cx="1980" cy="505" rx="200" ry="80"/>
+  <text class="attrHead" x="1980" y="475">MESSAGE ATTRIBUTES</text><text class="attrText" x="1980" y="498">_id (PK) · order (FK) · sender (FK → User)</text><text class="attrText" x="1980" y="521">senderRole · body (max 2000)</text><text class="attrText" x="1980" y="544">createdAt · updatedAt</text>
+
+  <ellipse class="attribute" cx="1940" cy="1005" rx="230" ry="105"/>
+  <text class="attrHead" x="1940" y="955">ORDER ATTRIBUTES</text><text class="attrText" x="1940" y="980">_id (PK) · buyer (FK → User)</text><text class="attrText" x="1940" y="1003">seller (FK → User) · totalAmount</text><text class="attrText" x="1940" y="1026">address · mobile · status</text><text class="attrText" x="1940" y="1049">createdAt · updatedAt</text>
+  <ellipse class="attribute" cx="1900" cy="1285" rx="235" ry="112"/>
+  <text class="attrHead" x="1900" y="1235">EMBEDDED INVOICE (OPTIONAL)</text><text class="attrText" x="1900" y="1260">incoterm (EXW/FOB) · namedPlace</text><text class="attrText" x="1900" y="1283">charges: packaging, originTransport,</text><text class="attrText" x="1900" y="1306">exportClearance, loading, freight, insurance</text><text class="attrText" x="1900" y="1329">invoiceTotal · invoiceNumber · generatedAt</text>
+
+  <ellipse class="attribute" cx="1175" cy="1260" rx="245" ry="76"/>
+  <text class="attrHead" x="1175" y="1230">ORDER ITEM ATTRIBUTES</text><text class="attrText" x="1175" y="1253">_id (subdocument) · product (optional FK)</text><text class="attrText" x="1175" y="1276">name (snapshot) · quantity · price (snapshot)</text>
+  <ellipse class="attribute" cx="475" cy="1390" rx="220" ry="93"/>
+  <text class="attrHead" x="475" y="1350">RFQ ATTRIBUTES</text><text class="attrText" x="475" y="1374">_id (PK) · requester (FK → User._id)</text><text class="attrText" x="475" y="1397">productCategory · targetQuantity · incoterm</text><text class="attrText" x="475" y="1420">notes · createdAt · updatedAt</text>
+
+  <!-- Notes and notation -->
+  <rect x="70" y="1510" width="2060" height="135" rx="12" fill="#eef4f8" stroke="#c5d2de"/>
+  <text class="note" x="100" y="1542"><tspan font-weight="700">Key:</tspan> PK = primary key (_id generated by MongoDB/Mongoose) · FK = ObjectId reference (logical foreign key; MongoDB does not enforce referential integrity) · UQ = unique.</text>
+  <text class="note" x="100" y="1574">1:N / 1:1 labels show modeled cardinality. User is role-based (ADMIN, SELLER, BUYER); buyer/seller relationships both point to User.</text>
+  <text class="note" x="100" y="1606">* CART_ITEM and ORDER_ITEM are embedded Mongoose subdocuments (not standalone collections); each subdocument normally receives its own _id.</text>
+  <text class="note" x="100" y="1638">CartItem.product is required; OrderItem.product is optional in the schema. Timestamps on entities are Mongoose-created createdAt and updatedAt fields.</text>
+</svg>

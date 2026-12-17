@@ -20,14 +20,20 @@ const VerifiedSuppliers = ({ selectedSellerId, onSelectSeller }) => {
   if (suppliers.length === 0) return null;
 
   return (
-    <section className="container verified-suppliers" aria-labelledby="verified-suppliers-title">
+    <section
+      className="container verified-suppliers"
+      aria-labelledby="verified-suppliers-title"
+    >
       <div className="verified-suppliers-heading">
         <div>
           <p className="verified-suppliers-eyebrow">Trusted B2B partners</p>
           <h2 id="verified-suppliers-title">Verified Suppliers</h2>
         </div>
         {selectedSellerId && (
-          <button className="verified-suppliers-clear" onClick={() => onSelectSeller(null)}>
+          <button
+            className="verified-suppliers-clear"
+            onClick={() => onSelectSeller(null)}
+          >
             Clear supplier filter
           </button>
         )}
@@ -40,13 +46,20 @@ const VerifiedSuppliers = ({ selectedSellerId, onSelectSeller }) => {
             <button
               key={supplier._id}
               type="button"
-              className={`verified-supplier-card${isSelected ? " selected" : ""}`}
+              className={`verified-supplier-card${isSelected ? " selected" : ""}${supplier.premiumFeatured ? " premium-featured" : ""}`}
               aria-pressed={isSelected}
               onClick={() => onSelectSeller(isSelected ? null : supplier._id)}
             >
               <span className="verified-supplier-name">
                 {supplier.companyName || supplier.name || "Supplier"}
-                {supplier.gstNumber && <span className="gst-verified-badge">GST Verified</span>}
+                {supplier.premiumFeatured && (
+                  <span className="premium-supplier-badge">
+                    ✦ Premium partner
+                  </span>
+                )}
+                {supplier.gstNumber && (
+                  <span className="gst-verified-badge">GST Verified</span>
+                )}
               </span>
               <span className="verified-supplier-count">
                 {supplier.activeProductCount} Active Products

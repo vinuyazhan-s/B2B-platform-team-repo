@@ -10,7 +10,7 @@ router.get(
   "/pending-sellers",
   auth,
   role("ADMIN"),
-  adminController.getPendingSellers
+  adminController.getPendingSellers,
 );
 
 // 🔹 Approved sellers
@@ -18,7 +18,7 @@ router.get(
   "/approved-sellers",
   auth,
   role("ADMIN"),
-  adminController.getApprovedSellers
+  adminController.getApprovedSellers,
 );
 
 // 🔹 Approve seller
@@ -26,16 +26,18 @@ router.put(
   "/approve-seller/:id",
   auth,
   role("ADMIN"),
-  adminController.approveSeller
+  adminController.approveSeller,
+);
+
+router.put(
+  "/featured-seller",
+  auth,
+  role("ADMIN"),
+  adminController.setFeaturedSeller,
 );
 
 // 🔹 Admin stats
-router.get(
-  "/stats",
-  auth,
-  role("ADMIN"),
-  adminController.getAdminStats
-);
+router.get("/stats", auth, role("ADMIN"), adminController.getAdminStats);
 
 router.get("/users", auth, role("ADMIN"), adminController.getUsers);
 router.get("/orders", auth, role("ADMIN"), adminController.getOrders);

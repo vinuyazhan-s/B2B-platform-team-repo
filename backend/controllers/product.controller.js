@@ -17,24 +17,50 @@ exports.addProduct = async (req, res) => {
     const missingFields = [];
     if (!String(name || "").trim()) missingFields.push("product name");
     if (!String(category || "").trim()) missingFields.push("category");
-    if (price === undefined || price === "" || !Number.isFinite(Number(price)) || Number(price) < 0) missingFields.push("valid price");
-    if (stock === undefined || stock === "" || !Number.isInteger(Number(stock)) || Number(stock) < 0) missingFields.push("whole-number stock");
-    if (!Number.isInteger(minOrderQuantity) || minOrderQuantity < 1) missingFields.push("minimum order quantity of at least 1");
+    if (
+      price === undefined ||
+      price === "" ||
+      !Number.isFinite(Number(price)) ||
+      Number(price) < 0
+    )
+      missingFields.push("valid price");
+    if (
+      stock === undefined ||
+      stock === "" ||
+      !Number.isInteger(Number(stock)) ||
+      Number(stock) < 0
+    )
+      missingFields.push("whole-number stock");
+    if (!Number.isInteger(minOrderQuantity) || minOrderQuantity < 1)
+      missingFields.push("minimum order quantity of at least 1");
     if (missingFields.length) {
-      return res.status(400).json({ message: `Check these product fields: ${missingFields.join(", ")}` });
+      return res
+        .status(400)
+        .json({
+          message: `Check these product fields: ${missingFields.join(", ")}`,
+        });
     }
 
     let imageUrl = null;
     if (req.file) {
       // If Cloudinary is configured, upload there; otherwise use local file path
-      const hasCloudinaryConfig = process.env.CLOUDINARY_API_KEY && process.env.CLOUDINARY_CLOUD_NAME && process.env.CLOUDINARY_API_SECRET;
+      const hasCloudinaryConfig =
+        process.env.CLOUDINARY_API_KEY &&
+        process.env.CLOUDINARY_CLOUD_NAME &&
+        process.env.CLOUDINARY_API_SECRET;
 
       if (hasCloudinaryConfig) {
         try {
-          const result = await cloudinary.uploader.upload(req.file.path, { folder: "products" });
+          const result = await cloudinary.uploader.upload(req.file.path, {
+            folder: "products",
+          });
           imageUrl = result.secure_url;
           // remove temp file
-          try { fs.unlinkSync(req.file.path); } catch (e) { console.warn("Failed to remove temp file", e); }
+          try {
+            fs.unlinkSync(req.file.path);
+          } catch (e) {
+            console.warn("Failed to remove temp file", e);
+          }
         } catch (err) {
           console.error("Cloudinary upload failed:", err);
           // keep local file as fallback URL (absolute URL)
@@ -54,7 +80,7 @@ exports.addProduct = async (req, res) => {
       specifications: specifications || "",
       minOrderQuantity,
       image: imageUrl,
-      seller: req.user.userId
+      seller: req.user.userId,
     });
 
     res.status(201).json(product);
@@ -72,7 +98,7 @@ exports.getMyProducts = async (req, res) => {
     }
 
     const products = await Product.find({
-      seller: req.user.userId
+      seller: req.user.userId,
     });
 
     res.json(products);
@@ -88,19 +114,35 @@ exports.updateProduct = async (req, res) => {
     const updateData = { ...req.body };
     if (updateData.minOrderQuantity !== undefined) {
       updateData.minOrderQuantity = Number(updateData.minOrderQuantity);
-      if (!Number.isInteger(updateData.minOrderQuantity) || updateData.minOrderQuantity < 1) {
-        return res.status(400).json({ message: "Minimum order quantity must be a positive whole number" });
+      if (
+        !Number.isInteger(updateData.minOrderQuantity) ||
+        updateData.minOrderQuantity < 1
+      ) {
+        return res
+          .status(400)
+          .json({
+            message: "Minimum order quantity must be a positive whole number",
+          });
       }
     }
 
     if (req.file) {
-      const hasCloudinaryConfig = process.env.CLOUDINARY_API_KEY && process.env.CLOUDINARY_CLOUD_NAME && process.env.CLOUDINARY_API_SECRET;
+      const hasCloudinaryConfig =
+        process.env.CLOUDINARY_API_KEY &&
+        process.env.CLOUDINARY_CLOUD_NAME &&
+        process.env.CLOUDINARY_API_SECRET;
 
       if (hasCloudinaryConfig) {
         try {
-          const result = await cloudinary.uploader.upload(req.file.path, { folder: "products" });
+          const result = await cloudinary.uploader.upload(req.file.path, {
+            folder: "products",
+          });
           updateData.image = result.secure_url;
-          try { fs.unlinkSync(req.file.path); } catch (e) { console.warn("Failed to remove temp file", e); }
+          try {
+            fs.unlinkSync(req.file.path);
+          } catch (e) {
+            console.warn("Failed to remove temp file", e);
+          }
         } catch (err) {
           console.error("Cloudinary update upload failed:", err);
           // fallback to local file (absolute URL)
@@ -114,7 +156,7 @@ exports.updateProduct = async (req, res) => {
     const product = await Product.findOneAndUpdate(
       { _id: req.params.id, seller: req.user.userId },
       updateData,
-      { new: true }
+      { new: true },
     );
 
     res.json(product);
@@ -129,7 +171,7 @@ exports.deleteProduct = async (req, res) => {
   try {
     await Product.findOneAndDelete({
       _id: req.params.id,
-      seller: req.user.userId
+      seller: req.user.userId,
     });
 
     res.json({ message: "Deleted successfully" });
@@ -142,8 +184,7 @@ exports.deleteProduct = async (req, res) => {
 /* ✅ GET ALL PRODUCTS (BUYER) */
 exports.getAllProducts = async (req, res) => {
   try {
-    const products = await Product.find()
-      .populate("seller", "name email"); // ✅ THIS LINE FIXES IT
+    const products = await Product.find().populate("seller", "name email"); // ✅ THIS LINE FIXES IT
 
     res.json(products);
   } catch (err) {
@@ -155,8 +196,8 @@ exports.getAllProducts = async (req, res) => {
 exports.getVerifiedSellers = async (req, res) => {
   try {
     const sellers = await User.find({ role: "SELLER", approved: true })
-      .select("name companyName gstNumber")
-      .sort({ companyName: 1, name: 1 })
+      .select("name companyName gstNumber premiumFeatured")
+      .sort({ premiumFeatured: -1, companyName: 1, name: 1 })
       .lean();
 
     const sellerIds = sellers.map((seller) => seller._id);
@@ -168,10 +209,12 @@ exports.getVerifiedSellers = async (req, res) => {
       productCounts.map(({ _id, count }) => [String(_id), count]),
     );
 
-    res.json(sellers.map((seller) => ({
-      ...seller,
-      activeProductCount: countsBySeller.get(String(seller._id)) || 0,
-    })));
+    res.json(
+      sellers.map((seller) => ({
+        ...seller,
+        activeProductCount: countsBySeller.get(String(seller._id)) || 0,
+      })),
+    );
   } catch (err) {
     console.error("GET VERIFIED SELLERS ERROR:", err);
     res.status(500).json({ message: "Failed to fetch verified suppliers" });
