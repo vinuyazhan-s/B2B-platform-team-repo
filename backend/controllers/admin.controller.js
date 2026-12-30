@@ -1,5 +1,6 @@
 const User = require("../models/User");
 const Order = require("../models/Order");
+const { GstVerificationError, verifyGstin } = require("../services/gstVerification.service");
 
 /* ADMIN STATS */
 exports.getAdminStats = async (req, res) => {
@@ -45,6 +46,32 @@ exports.approveSeller = async (req, res) => {
     res.json({ message: "Seller approved successfully" });
   } catch (err) {
     res.status(500).json({ message: "Approval failed" });
+  }
+};
+
+exports.verifySellerGstin = async (req, res) => {
+  try {
+    const seller = await User.findOne({
+      _id: req.params.id,
+      role: "SELLER",
+    });
+    if (!seller) {
+      return res.status(404).json({ message: "Seller not found" });
+    }
+
+    const verification = await verifyGstin(seller.gstNumber);
+    seller.gstVerification = { ...verification, isDemoSample: false };
+    await seller.save();
+    return res.json({
+      message: "GSTIN checked with the verification provider",
+      gstVerification: seller.gstVerification,
+    });
+  } catch (error) {
+    if (error instanceof GstVerificationError) {
+      return res.status(error.statusCode).json({ message: error.message });
+    }
+    console.error("VERIFY SELLER GSTIN ERROR:", error);
+    return res.status(500).json({ message: "Could not verify seller GSTIN" });
   }
 };
 
@@ -108,7 +135,7 @@ exports.getUsers = async (req, res) => {
     const [buyers, sellers] = await Promise.all([
       User.find({ role: "BUYER" }).select("name email createdAt"),
       User.find({ role: "SELLER" }).select(
-        "name email companyName companyAddress gstNumber approved premiumFeatured createdAt",
+        "name email companyName companyAddress gstNumber gstVerification approved premiumFeatured createdAt",
       ),
     ]);
     res.json({ buyers, sellers });

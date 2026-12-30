@@ -5,6 +5,7 @@ import { toast } from "react-toastify";
 
 const AdminDashboard = () => {
   const [pendingSellers, setPendingSellers] = useState([]);
+  const [verifyingSellerId, setVerifyingSellerId] = useState("");
   const [buyers, setBuyers] = useState([]);
   const [allSellers, setAllSellers] = useState([]);
   const [orders, setOrders] = useState([]);
@@ -62,6 +63,22 @@ const AdminDashboard = () => {
       fetchUsersAndOrders();
     } catch {
       toast.error("Approval failed");
+    }
+  };
+
+  const verifySellerGstin = async (seller) => {
+    setVerifyingSellerId(seller._id);
+    try {
+      const { data } = await api.post(`/admin/sellers/${seller._id}/verify-gstin`);
+      toast.success(
+        `GST provider result: ${data.gstVerification.taxpayerStatus} (${data.gstVerification.status})`,
+      );
+      await fetchPendingSellers();
+      await fetchUsersAndOrders();
+    } catch (err) {
+      toast.error(err.response?.data?.message || "Could not verify seller GSTIN");
+    } finally {
+      setVerifyingSellerId("");
     }
   };
 
@@ -179,6 +196,13 @@ const AdminDashboard = () => {
               <span>Company: {s.companyName || "Not provided"}</span>
               <span>Address: {s.companyAddress || "Not provided"}</span>
               <span>GST: {s.gstNumber || "Not provided"}</span>
+              <span>
+                GST verification: {s.gstVerification?.status || "NOT_VERIFIED"}
+                {s.gstVerification?.taxpayerStatus ? ` (${s.gstVerification.taxpayerStatus})` : ""}
+              </span>
+              {s.gstVerification?.legalName && (
+                <span>GST legal name: {s.gstVerification.legalName}</span>
+              )}
               <span>{s.approved ? "Approved" : "Awaiting approval"}</span>
             </div>
             <div className="admin-premium-controls">
@@ -232,20 +256,66 @@ const AdminDashboard = () => {
 
         {pendingSellers.map((s) => (
           <div key={s._id} className="admin-seller-card-pending">
-            <div>
-              <strong>{s.name}</strong>
+            <div className="admin-pending-seller-details">
+              <strong>
+                {s.name}
+                {s.gstVerification?.isDemoSample && (
+                  <span className="admin-demo-sample-badge">Demo sample</span>
+                )}
+              </strong>
               <p>{s.email}</p>
               <p>Company: {s.companyName || "Not provided"}</p>
               <p>Address: {s.companyAddress || "Not provided"}</p>
               <p>GST number: {s.gstNumber || "Not provided"}</p>
+              <p>
+                GST status: {s.gstVerification?.status || "NOT_VERIFIED"}
+                {s.gstVerification?.taxpayerStatus
+                  ? ` (${s.gstVerification.taxpayerStatus})`
+                  : ""}
+              </p>
+              {s.gstVerification?.legalName && (
+                <p>GST legal name: {s.gstVerification.legalName}</p>
+              )}
+              {s.gstVerification?.tradeName && (
+                <p>GST trade name: {s.gstVerification.tradeName}</p>
+              )}
+              {s.gstVerification?.constitutionOfBusiness && (
+                <p>Business type: {s.gstVerification.constitutionOfBusiness}</p>
+              )}
+              {s.gstVerification?.registeredAddress && (
+                <p>GST registered address: {s.gstVerification.registeredAddress}</p>
+              )}
+              {s.gstVerification?.registrationDate && (
+                <p>GST registration date: {s.gstVerification.registrationDate}</p>
+              )}
+              {s.gstVerification?.verifiedAt && (
+                <p>
+                  {s.gstVerification.isDemoSample ? "Sample check date" : "Last checked"}:{" "}
+                  {new Date(s.gstVerification.verifiedAt).toLocaleString()}
+                </p>
+              )}
+              {s.gstVerification?.isDemoSample && (
+                <p className="admin-demo-sample-note">
+                  Sample result only; not checked with the GST provider.
+                </p>
+              )}
             </div>
-
-            <button
-              className="admin-approve-btn"
-              onClick={() => approveSeller(s._id)}
-            >
-              Approve
-            </button>
+            <div className="admin-pending-actions">
+              <button
+                className="admin-verify-gst-btn"
+                onClick={() => verifySellerGstin(s)}
+                disabled={Boolean(verifyingSellerId)}
+              >
+                {verifyingSellerId === s._id ? "Checking GST…" : "Verify with GST provider"}
+              </button>
+              <button
+                className="admin-approve-btn"
+                onClick={() => approveSeller(s._id)}
+                disabled={verifyingSellerId === s._id}
+              >
+                Approve
+              </button>
+            </div>
           </div>
         ))}
 

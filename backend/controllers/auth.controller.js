@@ -1,6 +1,20 @@
 const User = require("../models/User");
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
+const { GstVerificationError, verifyGstin } = require("../services/gstVerification.service");
+
+exports.verifyGstin = async (req, res) => {
+  try {
+    const verification = await verifyGstin(req.body?.gstin);
+    return res.json(verification);
+  } catch (error) {
+    if (error instanceof GstVerificationError) {
+      return res.status(error.statusCode).json({ message: error.message });
+    }
+    console.error("GSTIN VERIFICATION ERROR:", error);
+    return res.status(502).json({ message: "GST verification failed" });
+  }
+};
 
 /* REGISTER */
 exports.register = async (req, res) => {
@@ -28,6 +42,7 @@ exports.register = async (req, res) => {
 
     const hashedPassword = await bcrypt.hash(password, 10);
 
+    const gstVerification = role === "SELLER" ? await verifyGstin(gstNumber) : null;
     const user = await User.create({
       name,
       email,
@@ -36,11 +51,18 @@ exports.register = async (req, res) => {
       companyName: role === "SELLER" ? companyName : "",
       companyAddress: role === "SELLER" ? companyAddress : "",
       gstNumber: role === "SELLER" ? gstNumber : "",
+      ...(gstVerification ? { gstVerification } : {}),
       approved: role === "SELLER" ? false : true
     });
 
-    res.status(201).json({ message: "Registered successfully" });
+    res.status(201).json({
+      message: "Registered successfully",
+      gstVerification,
+    });
   } catch (error) {
+    if (error instanceof GstVerificationError) {
+      return res.status(error.statusCode).json({ message: error.message });
+    }
     res.status(500).json({ message: "Registration failed" });
   }
 };

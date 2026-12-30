@@ -349,6 +349,39 @@ const sellers = [
   },
 ];
 
+const demoSellerApplications = [
+  {
+    name: "Demo Verified Seller (Sample)",
+    email: "gst-verified@demo.local",
+    companyName: "Demo Verified Supplies",
+    companyAddress: "T Nagar, Chennai, Tamil Nadu 600017",
+    gstNumber: "33DEMOX1234A1Z5",
+    gstVerification: {
+      status: "VERIFIED",
+      taxpayerStatus: "Active (sample)",
+      legalName: "DEMO VERIFIED SUPPLIES",
+      tradeName: "Demo Verified Supplies",
+      constitutionOfBusiness: "Private Limited Company (sample)",
+      registeredAddress: "T Nagar, Chennai, Tamil Nadu 600017 (sample)",
+      registrationDate: "01/04/2022",
+      verifiedAt: new Date("2026-01-15T00:00:00.000Z"),
+      isDemoSample: true,
+    },
+  },
+  {
+    name: "Demo Unverified Seller (Sample)",
+    email: "gst-unverified@demo.local",
+    companyName: "Demo Unverified Traders",
+    companyAddress: "Coimbatore, Tamil Nadu 641018",
+    gstNumber: "33FAKEX5678B1Z6",
+    gstVerification: {
+      status: "NOT_VERIFIED",
+      taxpayerStatus: "Not checked (sample)",
+      isDemoSample: true,
+    },
+  },
+];
+
 const sourcingRequests = [
   {
     productCategory: "Kraft paper shopping bags",
@@ -482,6 +515,15 @@ const sourcingRequests = [
       },
     ],
   },
+  {
+    productCategory: "A5 hardcover notebook packs",
+    targetQuantity: 100,
+    destination: "Bengaluru, Karnataka, India",
+    incoterm: "EXW",
+    notes:
+      "Pack of 3 notebooks, 160 ruled pages each, 70 GSM paper. Please quote bulk packaging and the earliest dispatch date.",
+    offers: [],
+  },
 ];
 
 async function upsertUser({
@@ -518,6 +560,18 @@ async function upsertUser({
     await user.save();
   }
   return user;
+}
+
+async function ensureDemoSellerApplication(application) {
+  const existingUser = await User.exists({ email: application.email });
+  if (existingUser) return;
+
+  await User.create({
+    ...application,
+    password: await bcrypt.hash(passwords.seller, 10),
+    role: "SELLER",
+    approved: false,
+  });
 }
 
 async function seedDemoData() {
@@ -573,6 +627,10 @@ async function seedDemoData() {
     productCount += seller.products.length;
   }
 
+  for (const application of demoSellerApplications) {
+    await ensureDemoSellerApplication(application);
+  }
+
   for (const request of sourcingRequests) {
     const offers = request.offers.map((offer) => {
       const charges = offer.charges;
@@ -618,7 +676,7 @@ async function seedDemoData() {
   }
 
   console.log(
-    `Demo accounts, ${productCount} products, and ${sourcingRequests.length} sourcing requests are ready.`,
+    `Demo accounts, ${productCount} products, ${demoSellerApplications.length} sample seller applications, and ${sourcingRequests.length} sourcing requests are ready.`,
   );
 }
 

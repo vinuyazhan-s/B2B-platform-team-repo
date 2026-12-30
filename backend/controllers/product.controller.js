@@ -196,7 +196,7 @@ exports.getAllProducts = async (req, res) => {
 exports.getVerifiedSellers = async (req, res) => {
   try {
     const sellers = await User.find({ role: "SELLER", approved: true })
-      .select("name companyName gstNumber premiumFeatured")
+      .select("name companyName gstNumber gstVerification.status premiumFeatured")
       .sort({ premiumFeatured: -1, companyName: 1, name: 1 })
       .lean();
 

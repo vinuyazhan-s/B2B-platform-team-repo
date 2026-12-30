@@ -1572,6 +1572,29 @@ body {
   opacity: 0.65;
 }
 
+.gst-verification-result {
+  display: grid;
+  gap: 5px;
+  padding: 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 9px;
+  font-size: 12px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.gst-verification-active {
+  border-color: #a7f3d0;
+  background: #ecfdf5;
+  color: #065f46;
+}
+
+.gst-verification-inactive {
+  border-color: #fecaca;
+  background: #fef2f2;
+  color: #991b1b;
+}
+
 .rfq-selected-label,
 .rfq-awarded-note {
   color: #047857;
@@ -3423,6 +3446,50 @@ body {
   flex: 1;
 }
 
+.admin-pending-seller-details p {
+  margin-bottom: 4px;
+  overflow-wrap: anywhere;
+}
+
+.admin-pending-actions {
+  flex: 0 0 auto !important;
+  display: grid;
+  gap: 8px;
+}
+
+.admin-verify-gst-btn {
+  padding: 10px 16px;
+  border: 1px solid #0f766e;
+  border-radius: 8px;
+  background: #f0fdfa;
+  color: #0f766e;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.admin-verify-gst-btn:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.admin-demo-sample-badge {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 3px 7px;
+  border-radius: 999px;
+  background: #fef3c7;
+  color: #92400e;
+  font-size: 11px;
+  font-weight: 700;
+  vertical-align: middle;
+}
+
+.admin-demo-sample-note {
+  color: #92400e !important;
+  font-style: italic;
+}
+
 .admin-seller-card-pending strong {
   display: block;
   font-size: 16px;
@@ -3469,6 +3536,19 @@ body {
 
 .admin-approve-btn:active {
   transform: translateY(0);
+}
+
+@media (max-width: 700px) {
+  .admin-seller-card-pending {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .admin-pending-actions {
+    display: flex;
+    flex-wrap: wrap;
+  }
 }
 
 /* =========================

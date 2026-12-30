@@ -135,6 +135,20 @@ ADMIN_PASSWORD=12345678
 
 For MongoDB Atlas, add the computer's public IP address to the Atlas Network Access allowlist. Cloudinary is optional; when it is not configured, uploaded images are stored under `backend/uploads`.
 
+### GSTIN verification setup
+
+The backend verifies seller GSTINs with ClearTax's [GST taxpayer information API](https://docs.cleartax.in/cleartax-docs/gst-api-1/gst-api-reference/taxpayer-information.md). Each developer must obtain a ClearTax auth token and taxable entity ID for their account; these credentials are not committed to Git.
+
+Copy the shared example and add your own credentials:
+
+```bash
+cp backend/.env.example backend/.env
+```
+
+Set `CLEARTAX_AUTH_TOKEN` and `CLEARTAX_TAXABLE_ENTITY_ID` in `backend/.env`. The token is sent only from the backend using ClearTax's `X-Cleartax-Auth-Token` header. Keep `backend/.env` private and never commit it. The shared example contains placeholders only.
+
+On seller registration, the GSTIN is checked against ClearTax and the taxpayer status, legal/trade names, business type, registered address, registration date, and verification timestamp are saved to MongoDB. The form checks the GSTIN on blur and displays the returned details; registration verifies it again. If credentials are missing or ClearTax is unavailable, the app reports the error and does not create an unverified seller. Only an `Active` GST registration is shown with the GST Verified badge.
+
 ### 3. Install dependencies
 
 From the project root:
@@ -178,7 +192,7 @@ Open the local address printed by Vite, normally `http://localhost:5173`.
 
 ### 6. Load demo accounts and products
 
-Run this command from the `backend` directory to create 29 sample products from 4 different sellers, five buyer accounts, one admin account, and three sourcing requests with sample supplier invoices:
+Run this command from the `backend` directory to create 29 sample products from 4 approved sellers, five buyer accounts, one admin account, two sample pending seller applications with simulated GST results, three sourcing requests with sample supplier invoices, and one open notebook sourcing request for a seller-response demonstration:
 
 ```bash
 cd backend
@@ -186,7 +200,8 @@ npm run seed-demo
 ```
 
 All demo login credentials are listed in [`DEMO_CREDENTIALS.md`](./DEMO_CREDENTIALS.md).
-The sourcing requests are stored in MongoDB and inserted once for the demo buyer, so rerunning the seed does not reset or duplicate requests that have already received buyer activity.
+The sourcing requests are stored in MongoDB and inserted once for the demo buyer, so rerunning the seed does not reset or duplicate requests that have already received buyer activity. To demonstrate the open request, log in as the demo buyer and open **My sourcing requests**, then log in as a seller and submit a pro-forma invoice for the A5 notebook pack request.
+The two sample seller applications are also inserted once. Their GSTINs and verification details are fictional demo data; use **Verify with GST provider** on an application to perform a real lookup, which requires the ClearTax credentials above.
 
 ### 7. Create the initial admin (optional)
 

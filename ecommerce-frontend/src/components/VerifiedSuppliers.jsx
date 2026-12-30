@@ -57,7 +57,7 @@ const VerifiedSuppliers = ({ selectedSellerId, onSelectSeller }) => {
                     ✦ Premium partner
                   </span>
                 )}
-                {supplier.gstNumber && (
+                {supplier.gstVerification?.status === "VERIFIED" && (
                   <span className="gst-verified-badge">GST Verified</span>
                 )}
               </span>

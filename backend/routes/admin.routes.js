@@ -29,6 +29,13 @@ router.put(
   adminController.approveSeller,
 );
 
+router.post(
+  "/sellers/:id/verify-gstin",
+  auth,
+  role("ADMIN"),
+  adminController.verifySellerGstin,
+);
+
 router.put(
   "/featured-seller",
   auth,
