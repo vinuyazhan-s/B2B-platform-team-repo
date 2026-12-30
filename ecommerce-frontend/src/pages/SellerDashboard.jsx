@@ -201,6 +201,13 @@ const SellerDashboard = () => {
               View Orders
             </button>
           </div>
+          <div className="seller-dashboard-card">
+            <h3>📨 Buyer requests</h3>
+            <p>Respond to buyer requirements with a competitive itemized pro-forma invoice.</p>
+            <button className="btn" onClick={() => navigate("/seller/requests")}>
+              View sourcing requests
+            </button>
+          </div>
         </div>
       </div>
     </>

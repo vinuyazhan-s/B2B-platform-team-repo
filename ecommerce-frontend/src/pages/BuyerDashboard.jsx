@@ -83,6 +83,12 @@ const BuyerDashboard = () => {
           >
             📦 My Orders, Invoices & Messages
           </button>
+          <button
+            className="btn"
+            onClick={() => navigate("/buyer/requests")}
+          >
+            📋 Sourcing requests & offers
+          </button>
         </div>
 
         {/* FILTER BAR */}

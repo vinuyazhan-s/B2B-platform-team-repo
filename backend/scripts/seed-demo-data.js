@@ -6,6 +6,7 @@ const mongoose = require("mongoose");
 const bcrypt = require("bcryptjs");
 const User = require("../models/User");
 const Product = require("../models/Product");
+const Rfq = require("../models/Rfq");
 
 const passwords = {
   admin: "Admin@1234",
@@ -348,6 +349,141 @@ const sellers = [
   },
 ];
 
+const sourcingRequests = [
+  {
+    productCategory: "Kraft paper shopping bags",
+    targetQuantity: 2000,
+    destination: "Bengaluru, Karnataka, India",
+    incoterm: "FOB",
+    notes:
+      "Recycled kraft paper, 30 x 25 x 12 cm, twisted paper handles, 120 GSM, one-color logo print. Please quote food-safe ink and carton packing.",
+    offers: [
+      {
+        supplierEmail: "home@demo.local",
+        unitPrice: 18,
+        incoterm: "FOB",
+        namedPlace: "Chennai Port",
+        charges: {
+          packaging: 1800,
+          originTransport: 6500,
+          exportClearance: 2500,
+          loading: 1200,
+          freight: 9000,
+          insurance: 700,
+        },
+        leadTimeDays: 18,
+        notes: "Recycled paper option; logo artwork confirmation required.",
+        invoiceNumber: "DEMO-PI-BAGS-GREENHOME",
+      },
+      {
+        supplierEmail: "office@demo.local",
+        unitPrice: 19.5,
+        incoterm: "EXW",
+        namedPlace: "Guindy, Chennai",
+        charges: {
+          packaging: 1500,
+          originTransport: 0,
+          exportClearance: 0,
+          loading: 0,
+          freight: 7500,
+          insurance: 500,
+        },
+        leadTimeDays: 14,
+        notes: "Printing proof can be shared before production.",
+        invoiceNumber: "DEMO-PI-BAGS-PROOFFICE",
+      },
+    ],
+  },
+  {
+    productCategory: "Organic cotton bath towels",
+    targetQuantity: 800,
+    destination: "Dubai, United Arab Emirates",
+    incoterm: "FOB",
+    notes:
+      "70 x 140 cm, 500 GSM, 100% organic cotton, white and sand colors, individual recyclable sleeve, include fiber composition details.",
+    offers: [
+      {
+        supplierEmail: "home@demo.local",
+        unitPrice: 455,
+        incoterm: "FOB",
+        namedPlace: "Chennai Port",
+        charges: {
+          packaging: 4000,
+          originTransport: 11000,
+          exportClearance: 5000,
+          loading: 2500,
+          freight: 28000,
+          insurance: 3600,
+        },
+        leadTimeDays: 26,
+        notes: "Color samples available; production starts after sample approval.",
+        invoiceNumber: "DEMO-PI-TOWELS-GREENHOME",
+      },
+      {
+        supplierEmail: "fashion@demo.local",
+        unitPrice: 478,
+        incoterm: "FOB",
+        namedPlace: "Chennai Port",
+        charges: {
+          packaging: 3200,
+          originTransport: 9800,
+          exportClearance: 4700,
+          loading: 2200,
+          freight: 26500,
+          insurance: 3400,
+        },
+        leadTimeDays: 21,
+        notes: "Can provide organic cotton sourcing documents with the shipment.",
+        invoiceNumber: "DEMO-PI-TOWELS-NOVA",
+      },
+    ],
+  },
+  {
+    productCategory: "USB-C fast charging cables",
+    targetQuantity: 1200,
+    destination: "Mumbai, Maharashtra, India",
+    incoterm: "EXW",
+    notes:
+      "1.5 m braided USB-C to USB-C, minimum 60 W PD, black, individual barcode label, request a 12-month replacement warranty.",
+    offers: [
+      {
+        supplierEmail: "electronics@demo.local",
+        unitPrice: 182,
+        incoterm: "EXW",
+        namedPlace: "Anna Nagar, Chennai",
+        charges: {
+          packaging: 2400,
+          originTransport: 0,
+          exportClearance: 0,
+          loading: 0,
+          freight: 6800,
+          insurance: 900,
+        },
+        leadTimeDays: 12,
+        notes: "Braided 60 W cable; sample unit available before bulk dispatch.",
+        invoiceNumber: "DEMO-PI-CABLES-ARUN",
+      },
+      {
+        supplierEmail: "office@demo.local",
+        unitPrice: 195,
+        incoterm: "EXW",
+        namedPlace: "Guindy, Chennai",
+        charges: {
+          packaging: 1800,
+          originTransport: 0,
+          exportClearance: 0,
+          loading: 0,
+          freight: 5900,
+          insurance: 800,
+        },
+        leadTimeDays: 10,
+        notes: "Barcode labels included; dispatch-ready cartons can be arranged.",
+        invoiceNumber: "DEMO-PI-CABLES-PROOFFICE",
+      },
+    ],
+  },
+];
+
 async function upsertUser({
   name,
   email,
@@ -396,10 +532,14 @@ async function seedDemoData() {
     role: "ADMIN",
     approved: true,
   });
-  for (const buyer of [
-    { name: "Demo Buyer", email: "buyer@demo.local" },
-    ...sampleBuyers,
-  ]) {
+  const demoBuyer = await upsertUser({
+    name: "Demo Buyer",
+    email: "buyer@demo.local",
+    password: passwords.buyer,
+    role: "BUYER",
+    approved: true,
+  });
+  for (const buyer of sampleBuyers) {
     await upsertUser({
       ...buyer,
       password: passwords.buyer,
@@ -409,6 +549,7 @@ async function seedDemoData() {
   }
 
   let productCount = 0;
+  const sellerUsersByEmail = new Map();
   for (const seller of sellers) {
     const user = await upsertUser({
       name: seller.name,
@@ -420,6 +561,7 @@ async function seedDemoData() {
       companyAddress: seller.companyAddress,
       gstNumber: seller.gstNumber,
     });
+    sellerUsersByEmail.set(seller.email, user);
 
     for (const product of seller.products) {
       await Product.updateOne(
@@ -431,7 +573,53 @@ async function seedDemoData() {
     productCount += seller.products.length;
   }
 
-  console.log(`Demo accounts and ${productCount} products are ready.`);
+  for (const request of sourcingRequests) {
+    const offers = request.offers.map((offer) => {
+      const charges = offer.charges;
+      const includedCharges =
+        offer.incoterm === "FOB"
+          ? charges.packaging +
+            charges.originTransport +
+            charges.exportClearance +
+            charges.loading
+          : charges.packaging;
+      return {
+        supplier: sellerUsersByEmail.get(offer.supplierEmail)._id,
+        unitPrice: offer.unitPrice,
+        incoterm: offer.incoterm,
+        namedPlace: offer.namedPlace,
+        charges,
+        leadTimeDays: offer.leadTimeDays,
+        notes: offer.notes,
+        invoiceNumber: offer.invoiceNumber,
+        invoiceTotal: offer.unitPrice * request.targetQuantity + includedCharges,
+      };
+    });
+
+    await Rfq.findOneAndUpdate(
+      {
+        requester: demoBuyer._id,
+        productCategory: request.productCategory,
+      },
+      {
+        $setOnInsert: {
+          requester: demoBuyer._id,
+          productCategory: request.productCategory,
+          targetQuantity: request.targetQuantity,
+          destination: request.destination,
+          incoterm: request.incoterm,
+          notes: request.notes,
+          status: "OPEN",
+          offers,
+        },
+      },
+      { upsert: true, new: true, setDefaultsOnInsert: true },
+    );
+  }
+
+  console.log(
+    `Demo accounts, ${productCount} products, and ${sourcingRequests.length} sourcing requests are ready.`,
+  );
 }
 
 seedDemoData()

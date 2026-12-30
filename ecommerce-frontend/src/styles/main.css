@@ -1321,6 +1321,394 @@ body {
   }
 }
 
+.rfq-board {
+  padding-top: 30px;
+  padding-bottom: 48px;
+}
+
+.rfq-board-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 24px;
+  padding: 26px;
+  border: 1px solid #dbeafe;
+  border-radius: 16px;
+  background: linear-gradient(120deg, #eff6ff, #f5f3ff);
+}
+
+.rfq-board-header h1 {
+  margin: 3px 0 7px;
+  color: #111827;
+  font-size: clamp(24px, 4vw, 34px);
+}
+
+.rfq-board-header p {
+  max-width: 650px;
+  margin: 0;
+  color: #5b6473;
+  line-height: 1.55;
+}
+
+.rfq-board-eyebrow {
+  color: #4f46e5;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+}
+
+.rfq-board-header .btn,
+.rfq-board-empty .btn,
+.rfq-offer-actions .btn,
+.rfq-offer-form > .btn,
+.rfq-offer-form-fields > .btn {
+  flex-shrink: 0;
+  padding: 11px 16px;
+  border: 0;
+  border-radius: 9px;
+  background: #4f46e5;
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.rfq-board-header .btn:hover,
+.rfq-board-empty .btn:hover,
+.rfq-offer-actions .btn:hover:not(:disabled),
+.rfq-offer-form > .btn:hover:not(:disabled),
+.rfq-offer-form-fields > .btn:hover:not(:disabled) {
+  background: #4338ca;
+}
+
+.rfq-request-list {
+  display: grid;
+  gap: 20px;
+}
+
+.rfq-request-card,
+.rfq-board-empty {
+  padding: 22px;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 4px 18px rgba(15, 23, 42, 0.05);
+}
+
+.rfq-request-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 17px;
+  border-bottom: 1px solid #eef0f3;
+}
+
+.rfq-request-heading h2 {
+  margin: 8px 0 4px;
+  color: #111827;
+  font-size: 21px;
+}
+
+.rfq-request-heading p {
+  margin: 0;
+  color: #6b7280;
+  font-size: 13px;
+}
+
+.rfq-status {
+  display: inline-flex;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: #ecfdf5;
+  color: #047857;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+
+.rfq-status-awarded {
+  background: #eef2ff;
+  color: #4338ca;
+}
+
+.rfq-request-summary {
+  display: grid;
+  gap: 5px;
+  min-width: 130px;
+  text-align: right;
+}
+
+.rfq-request-summary strong {
+  color: #111827;
+  font-size: 17px;
+}
+
+.rfq-request-summary span,
+.rfq-offer-topline span,
+.rfq-offer-facts,
+.rfq-seller-existing span {
+  color: #6b7280;
+  font-size: 12px;
+}
+
+.rfq-detail-grid {
+  display: grid;
+  grid-template-columns: minmax(180px, 0.8fr) minmax(0, 1.5fr);
+  gap: 14px;
+  margin: 16px 0 20px;
+}
+
+.rfq-detail-grid div {
+  min-width: 0;
+  padding: 12px;
+  border-radius: 9px;
+  background: #f9fafb;
+}
+
+.rfq-detail-grid dt {
+  margin-bottom: 5px;
+  color: #6b7280;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.rfq-detail-grid dd {
+  margin: 0;
+  color: #374151;
+  font-size: 13px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.rfq-offers {
+  display: grid;
+  gap: 10px;
+}
+
+.rfq-offers > h3,
+.rfq-offer-form > h3 {
+  margin: 0 0 3px;
+  color: #1f2937;
+  font-size: 16px;
+}
+
+.rfq-offer-card {
+  padding: 15px;
+  border: 1px solid #e5e7eb;
+  border-radius: 11px;
+  background: #fff;
+}
+
+.rfq-offer-selected {
+  border-color: #34d399;
+  background: #f0fdf4;
+}
+
+.rfq-offer-topline {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.rfq-offer-topline h4 {
+  margin: 0 0 4px;
+  color: #111827;
+  font-size: 15px;
+}
+
+.rfq-offer-total {
+  color: #047857;
+  font-size: 18px;
+  white-space: nowrap;
+}
+
+.rfq-offer-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin-top: 12px;
+}
+
+.rfq-invoice-breakdown {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin-top: 10px;
+  color: #4b5563;
+  font-size: 12px;
+}
+
+.rfq-invoice-breakdown span:first-child {
+  color: #1f2937;
+  font-weight: 700;
+}
+
+.rfq-offer-notes {
+  margin: 12px 0 0;
+  color: #4b5563;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.rfq-estimate-note {
+  margin: 8px 0 0;
+  color: #6b7280;
+  font-size: 11px;
+}
+
+.rfq-offer-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 12px;
+}
+
+.rfq-offer-actions .btn:disabled,
+.rfq-offer-form > .btn:disabled,
+.rfq-offer-form-fields > .btn:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.rfq-selected-label,
+.rfq-awarded-note {
+  color: #047857;
+  font-size: 13px;
+}
+
+.rfq-awarded-note {
+  margin: 15px 0 0;
+  padding: 12px;
+  border-radius: 9px;
+  background: #ecfdf5;
+  line-height: 1.5;
+}
+
+.rfq-offer-empty,
+.rfq-board-message {
+  margin: 18px 0 0;
+  color: #6b7280;
+}
+
+.rfq-board-error {
+  color: #b91c1c;
+}
+
+.rfq-board-empty {
+  padding: 42px 24px;
+  text-align: center;
+}
+
+.rfq-board-empty h2 {
+  margin: 0 0 8px;
+  color: #1f2937;
+}
+
+.rfq-board-empty p {
+  margin: 0 0 18px;
+  color: #6b7280;
+}
+
+.rfq-offer-form {
+  display: grid;
+  gap: 15px;
+  padding: 17px;
+  border: 1px solid #d1fae5;
+  border-radius: 11px;
+  background: #f8fffb;
+}
+
+.rfq-offer-form-fields {
+  display: grid;
+  gap: 15px;
+}
+
+.rfq-form-grid,
+.rfq-charge-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.rfq-form-grid label,
+.rfq-charge-grid label,
+.rfq-offer-notes-field {
+  display: grid;
+  gap: 6px;
+  color: #374151;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.rfq-form-grid input,
+.rfq-form-grid select,
+.rfq-charge-grid input,
+.rfq-offer-notes-field textarea {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  padding: 9px 10px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  background: white;
+  color: #111827;
+  font: inherit;
+  font-weight: 400;
+}
+
+.rfq-form-grid input:focus,
+.rfq-form-grid select:focus,
+.rfq-charge-grid input:focus,
+.rfq-offer-notes-field textarea:focus {
+  outline: 2px solid rgba(16, 185, 129, 0.16);
+  border-color: #10b981;
+}
+
+.rfq-offer-notes-field textarea {
+  resize: vertical;
+}
+
+.rfq-seller-existing {
+  display: grid;
+  gap: 6px;
+  padding: 14px;
+  border: 1px solid #e5e7eb;
+  border-radius: 9px;
+  background: #f9fafb;
+}
+
+.rfq-seller-existing strong {
+  color: #1f2937;
+  font-size: 13px;
+}
+
+@media (max-width: 650px) {
+  .rfq-board-header {
+    align-items: stretch;
+    flex-direction: column;
+    padding: 20px;
+  }
+  .rfq-board-header .btn {
+    width: 100%;
+  }
+  .rfq-request-card {
+    padding: 16px;
+  }
+  .rfq-request-heading {
+    flex-direction: column;
+  }
+  .rfq-request-summary {
+    text-align: left;
+  }
+  .rfq-detail-grid,
+  .rfq-form-grid,
+  .rfq-charge-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 .fx-ticker {
   border-bottom: 1px solid #e5e7eb;
   background: #f9fafb;

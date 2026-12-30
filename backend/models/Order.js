@@ -12,6 +12,11 @@ const orderSchema = new mongoose.Schema(
       ref: "User",
       required: true
     },
+    rfq: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "Rfq",
+      sparse: true
+    },
     items: [
       {
         product: {

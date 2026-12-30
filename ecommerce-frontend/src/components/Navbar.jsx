@@ -53,7 +53,11 @@ const Navbar = () => {
           <>
             <button className="nav-cart-btn" onClick={() => navigate("/cart")}>🛒 Cart</button>
             <button className="nav-cart-btn" onClick={() => navigate("/buyer/orders")}>🧾 Invoices</button>
+            <button className="nav-cart-btn" onClick={() => navigate("/buyer/requests")}>📋 Requests</button>
           </>
+        )}
+        {role === "SELLER" && (
+          <button className="nav-cart-btn" onClick={() => navigate("/seller/requests")}>📨 Buyer requests</button>
         )}
 
         {/* ALL PRODUCTS FOR EVERYONE, ESPECIALLY BUYERS */}

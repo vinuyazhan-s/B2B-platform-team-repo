@@ -3,12 +3,13 @@ import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 import api from "../api/axios";
 
-const RfqModal = ({ onClose }) => {
+const RfqModal = ({ onClose, onSubmitted }) => {
   const navigate = useNavigate();
   const [form, setForm] = useState({
     productCategory: "",
     targetQuantity: "",
     incoterm: "EXW",
+    destination: "",
     notes: ""
   });
   const [sending, setSending] = useState(false);
@@ -39,6 +40,7 @@ const RfqModal = ({ onClose }) => {
         targetQuantity: Number(form.targetQuantity)
       });
       toast.success("Your quote request has been sent");
+      onSubmitted?.();
       onClose();
     } catch (error) {
       if (error.response?.status === 401) {
@@ -100,13 +102,24 @@ const RfqModal = ({ onClose }) => {
             </label>
           </div>
           <label>
-            Notes <span className="rfq-optional">(optional)</span>
+            Delivery destination
+            <input
+              type="text"
+              maxLength={300}
+              value={form.destination}
+              onChange={(event) => setForm({ ...form, destination: event.target.value })}
+              placeholder="City, country, or delivery port"
+              required
+            />
+          </label>
+          <label>
+            Specifications and details <span className="rfq-optional">(optional)</span>
             <textarea
               rows="4"
               maxLength={2000}
               value={form.notes}
               onChange={(event) => setForm({ ...form, notes: event.target.value })}
-              placeholder="Add specifications, delivery timing, or other details"
+              placeholder="Materials, dimensions, quality requirements, packaging, timing, or other details"
             />
           </label>
           <div className="rfq-form-actions">

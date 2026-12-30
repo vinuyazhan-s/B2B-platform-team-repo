@@ -191,6 +191,7 @@ exports.approveOrder = async (req, res) => {
     }
 
     for (const item of order.items) {
+      if (!item.product) continue;
       const product = await Product.findOne({
         _id: item.product._id,
         seller: req.user.userId,

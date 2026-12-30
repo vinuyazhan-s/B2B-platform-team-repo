@@ -37,6 +37,7 @@ A complete **role-based e-commerce web application** built using the **MERN stac
 - View orders placed for their products
 - Approve buyer orders
 - Create and print EXW or FOB invoices with shipment cost breakdowns
+- Review buyer sourcing requests and submit itemized pro-forma invoices (approved suppliers)
 - Automatic stock reduction after order approval
 
 ---
@@ -53,6 +54,8 @@ A complete **role-based e-commerce web application** built using the **MERN stac
 - Update cart quantity
 - Remove items from cart
 - Checkout and place orders
+- Post sourcing requests with quantity, delivery destination, Incoterm, and specifications
+- Compare supplier pro-forma invoices and choose a supplier
 - Track order status (Pending / Approved)
 
 ---
@@ -175,7 +178,7 @@ Open the local address printed by Vite, normally `http://localhost:5173`.
 
 ### 6. Load demo accounts and products
 
-Run this command from the `backend` directory to create 29 sample products from 4 different sellers, plus five buyer accounts and one admin account:
+Run this command from the `backend` directory to create 29 sample products from 4 different sellers, five buyer accounts, one admin account, and three sourcing requests with sample supplier invoices:
 
 ```bash
 cd backend
@@ -183,6 +186,7 @@ npm run seed-demo
 ```
 
 All demo login credentials are listed in [`DEMO_CREDENTIALS.md`](./DEMO_CREDENTIALS.md).
+The sourcing requests are stored in MongoDB and inserted once for the demo buyer, so rerunning the seed does not reset or duplicate requests that have already received buyer activity.
 
 ### 7. Create the initial admin (optional)
 
@@ -259,6 +263,8 @@ Seller approves order
 Stock updates automatically
 
 Buyer tracks order status
+
+Buyer can also post a sourcing request for a product, quantity, destination, and specifications. Approved suppliers can submit competing itemized pro-forma invoices; selecting an offer creates a pending order with the chosen invoice for the buyer and supplier.
 
 🧠 Key Learnings
 

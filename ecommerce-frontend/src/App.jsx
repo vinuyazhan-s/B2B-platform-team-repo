@@ -13,9 +13,11 @@ import AdminDashboard from "./pages/AdminDashboard";
 import SellerDashboard from "./pages/SellerDashboard";
 import SellerProducts from "./pages/SellerProducts";
 import SellerOrders from "./pages/SellerOrders";
+import SellerRfqs from "./pages/SellerRfqs";
 
 import BuyerDashboard from "./pages/BuyerDashboard";
 import BuyerOrders from "./pages/BuyerOrders";
+import BuyerRfqs from "./pages/BuyerRfqs";
 import CartPage from "./pages/CartPage";
 import CheckoutPage from "./pages/CheckoutPage";
 
@@ -71,6 +73,14 @@ function App() {
           </ProtectedRoute>
         }
       />
+      <Route
+        path="/seller/requests"
+        element={
+          <ProtectedRoute role="SELLER">
+            <SellerRfqs />
+          </ProtectedRoute>
+        }
+      />
 
       {/* BUYER */}
       <Route
@@ -87,6 +97,14 @@ function App() {
         element={
           <ProtectedRoute role="BUYER">
             <BuyerOrders />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/buyer/requests"
+        element={
+          <ProtectedRoute role="BUYER">
+            <BuyerRfqs />
           </ProtectedRoute>
         }
       />
